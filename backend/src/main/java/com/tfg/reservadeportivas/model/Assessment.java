@@ -1,0 +1,79 @@
+package com.tfg.reservadeportivas.model;
+
+import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "assessment")
+public class Assessment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id")
+    private Long id;
+
+    @Column(name = "point", nullable = false)
+    private int point;
+
+    @Column(name = "comment", nullable = false)
+    private String comment;
+
+    @Column(name = "date", nullable = false)
+    private LocalDateTime date;
+
+    @OneToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "booking_id", nullable = false,unique = true, updatable = false)
+    private Booking booking;
+
+    public Assessment(Long id, int point, String comment, LocalDateTime date, Booking booking) {
+        this.id = id;
+        this.point = point;
+        this.comment = comment;
+        this.date = date;
+        this.booking = booking;
+    }
+
+    public Assessment() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public int getPoint() {
+        return point;
+    }
+
+    public void setPoint(int point) {
+        this.point = point;
+    }
+
+    public LocalDateTime getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDateTime date) {
+        this.date = date;
+    }
+
+    public Booking getBooking() {
+        return booking;
+    }
+
+    public void setBooking(Booking booking) {
+        this.booking = booking;
+    }
+}

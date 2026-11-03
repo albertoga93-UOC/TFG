@@ -1,0 +1,59 @@
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =========================
+# IntelliJ IDEA
+# =========================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# =========================
+# Java / Maven / Spring Boot
+# =========================
+**/target/
+*.class
+*.log
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# Maven Wrapper: conservar los archivos necesarios
+!.mvn/wrapper/maven-wrapper.jar
+
+# Configuraciones de otros IDE
+.classpath
+.project
+.settings/
+.vscode/
+nbproject/private/
+.nb-gradle/
+
+# =========================
+# React / Node.js / Vite
+# =========================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# =========================
+# Variables de entorno y secretos
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Archivos temporales
+# =========================
+*.tmp
+*.swp
