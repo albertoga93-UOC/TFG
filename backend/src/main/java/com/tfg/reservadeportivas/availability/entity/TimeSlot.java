@@ -1,19 +1,23 @@
-package com.tfg.reservadeportivas.model;
+package com.tfg.reservadeportivas.availability.entity;
 
 
+import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import jakarta.persistence.*;
+
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "block_time_slot")
-public class BlockTimeSlot {
+@Table(name = "time_slot", indexes = @Index(columnList = "sport_facility_id, week_day"))
+public class TimeSlot {
+
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "date", nullable = false)
-    private LocalDate date;
+    @Column(name = "week_day", nullable = false)
+    private DayOfWeek weekDay;
 
     @Column(name = "start_hour", nullable = false)
     private LocalDate startHour;
@@ -21,23 +25,19 @@ public class BlockTimeSlot {
     @Column(name = "end_hour", nullable = false)
     private LocalDate endtHour;
 
-    @Column(name = "cause")
-    private String cause;
-
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "sport_facility_id", nullable = false, updatable = false)
     private SportFacility sportFacility;
 
-    public BlockTimeSlot(Long id, LocalDate date, LocalDate startHour, LocalDate endtHour, String cause, SportFacility sportFacility) {
+    public TimeSlot(Long id, DayOfWeek weekDay, LocalDate startHour, LocalDate endtHour, SportFacility sportFacility) {
         this.id = id;
-        this.date = date;
+        this.weekDay = weekDay;
         this.startHour = startHour;
         this.endtHour = endtHour;
-        this.cause = cause;
         this.sportFacility = sportFacility;
     }
 
-    public BlockTimeSlot() {
+    public TimeSlot() {
     }
 
     public Long getId() {
@@ -48,20 +48,12 @@ public class BlockTimeSlot {
         this.id = id;
     }
 
-    public LocalDate getDate() {
-        return date;
+    public DayOfWeek getWeekDay() {
+        return weekDay;
     }
 
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
-    public LocalDate getStartHour() {
-        return startHour;
-    }
-
-    public void setStartHour(LocalDate startHour) {
-        this.startHour = startHour;
+    public void setWeekDay(DayOfWeek weekDay) {
+        this.weekDay = weekDay;
     }
 
     public LocalDate getEndtHour() {
@@ -72,12 +64,12 @@ public class BlockTimeSlot {
         this.endtHour = endtHour;
     }
 
-    public String getCause() {
-        return cause;
+    public LocalDate getStartHour() {
+        return startHour;
     }
 
-    public void setCause(String cause) {
-        this.cause = cause;
+    public void setStartHour(LocalDate startHour) {
+        this.startHour = startHour;
     }
 
     public SportFacility getSportFacility() {

@@ -1,7 +1,9 @@
-package com.tfg.reservadeportivas.model;
+package com.tfg.reservadeportivas.owner.entity;
 
 import com.tfg.reservadeportivas.enums.OwneType;
 import com.tfg.reservadeportivas.enums.Rol;
+import com.tfg.reservadeportivas.facility.entity.SportFacility;
+import com.tfg.reservadeportivas.user.entity.User;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;

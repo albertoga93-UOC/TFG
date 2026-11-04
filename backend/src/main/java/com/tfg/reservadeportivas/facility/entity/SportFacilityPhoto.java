@@ -1,4 +1,4 @@
-package com.tfg.reservadeportivas.model;
+package com.tfg.reservadeportivas.facility.entity;
 
 import jakarta.persistence.*;
 

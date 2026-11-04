@@ -1,6 +1,7 @@
-package com.tfg.reservadeportivas.model;
+package com.tfg.reservadeportivas.payment.entity;
 
 
+import com.tfg.reservadeportivas.booking.entity.Booking;
 import com.tfg.reservadeportivas.enums.PayState;
 import jakarta.persistence.*;
 

@@ -1,8 +1,10 @@
-package com.tfg.reservadeportivas.model;
+package com.tfg.reservadeportivas.booking.entity;
 
 
 import com.tfg.reservadeportivas.enums.BookingState;
 import com.tfg.reservadeportivas.enums.Rol;
+import com.tfg.reservadeportivas.facility.entity.SportFacility;
+import com.tfg.reservadeportivas.user.entity.User;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

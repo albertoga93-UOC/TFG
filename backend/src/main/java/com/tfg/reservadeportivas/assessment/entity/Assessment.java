@@ -1,5 +1,6 @@
-package com.tfg.reservadeportivas.model;
+package com.tfg.reservadeportivas.assessment.entity;
 
+import com.tfg.reservadeportivas.booking.entity.Booking;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

@@ -1,7 +1,8 @@
-package com.tfg.reservadeportivas.model;
+package com.tfg.reservadeportivas.notification.entity;
 
 
 import com.tfg.reservadeportivas.enums.NotificationType;
+import com.tfg.reservadeportivas.user.entity.User;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
