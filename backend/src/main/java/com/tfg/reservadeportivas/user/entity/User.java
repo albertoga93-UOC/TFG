@@ -6,15 +6,19 @@ import com.tfg.reservadeportivas.enums.Rol;
 import com.tfg.reservadeportivas.enums.UserState;
 import com.tfg.reservadeportivas.notification.entity.Notification;
 import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 
 @Entity
 @Table(name = "users")
-public class User {
+public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id")
@@ -52,6 +56,9 @@ public class User {
     @Column(name = "termination_date")
     private LocalDate terminationDate;
 
+    @Column(name = "is_enabled")
+    private boolean isEnabled;
+
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     List<Notification> notifications = new ArrayList<>();
 
@@ -63,7 +70,8 @@ public class User {
     private List<Booking> bookings = new ArrayList<>();
 
     public User(Long id, String email, String password,String name, String lastName, String phone, boolean isOwner,
-                Rol rol, UserState userState, LocalDate registrationDate, LocalDate terminationDate, Address address) {
+                Rol rol, UserState userState, LocalDate registrationDate, LocalDate terminationDate, Address address,
+                boolean isEnabled) {
         this.id = id;
         this.email = email;
         this.password = password;
@@ -76,6 +84,7 @@ public class User {
         this.registrationDate = registrationDate;
         this.terminationDate = terminationDate;
         this.address = address;
+        this.isEnabled = isEnabled;
     }
 
     public User() {
@@ -97,6 +106,7 @@ public class User {
         this.email = email;
     }
 
+    @Override
     public String getPassword() {
         return password;
     }
@@ -189,8 +199,43 @@ public class User {
         this.bookings = bookings;
     }
 
+    @Override
+    public boolean isEnabled() {
+        return isEnabled;
+    }
+
+    public void setEnabled(boolean enable) {
+        isEnabled = enable;
+    }
+
     @PrePersist
     protected void onPersist(){
         this.registrationDate = LocalDate.now();
+    }
+
+    //Metodos para la interfaz UserDetails
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities(){
+        return List.of(new SimpleGrantedAuthority(("ROLE_" + this.rol.name())));
+    }
+
+    @Override
+    public String getUsername(){
+        return this.email;
+    }
+
+    @Override
+    public boolean isAccountNonExpired(){
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked(){
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired(){
+        return true;
     }
 }
