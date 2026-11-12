@@ -69,22 +69,13 @@ public class User implements UserDetails {
     @OneToMany(mappedBy = "user")
     private List<Booking> bookings = new ArrayList<>();
 
-    public User(Long id, String email, String password,String name, String lastName, String phone, boolean isOwner,
-                Rol rol, UserState userState, LocalDate registrationDate, LocalDate terminationDate, Address address,
-                boolean isEnabled) {
-        this.id = id;
+    public User(String email, String password, String name, String lastName, String phone, Address address) {
         this.email = email;
         this.password = password;
         this.name = name;
         this.lastName = lastName;
         this.phone = phone;
-        this.isOwner = isOwner;
-        this.rol = rol;
-        this.userState = userState;
-        this.registrationDate = registrationDate;
-        this.terminationDate = terminationDate;
         this.address = address;
-        this.isEnabled = isEnabled;
     }
 
     public User() {
@@ -211,6 +202,11 @@ public class User implements UserDetails {
     @PrePersist
     protected void onPersist(){
         this.registrationDate = LocalDate.now();
+        this.userState = UserState.ASSET;
+        this.isEnabled = true;
+        this.terminationDate = null;
+        this.isOwner = false;
+        this.rol = Rol.CUSTOMER;
     }
 
     //Metodos para la interfaz UserDetails

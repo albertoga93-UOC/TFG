@@ -1,0 +1,41 @@
+package com.tfg.reservadeportivas.exception.globalexceptionhandler;
+
+import com.tfg.reservadeportivas.exception.exception.PasswordDismatchException;
+import com.tfg.reservadeportivas.exception.exception.UserAlredyExitsException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidationException(MethodArgumentNotValidException ex) {
+
+        Map<String, String> errs = new HashMap<>();
+
+        for(FieldError err : ex.getBindingResult().getFieldErrors()){
+            errs.put(err.getField(), err.getDefaultMessage());
+        }
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errs);
+    }
+
+    @ExceptionHandler(UserAlredyExitsException.class)
+    public ResponseEntity<String> handleUserAlreadyExist(UserAlredyExitsException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+
+    }
+
+    @ExceptionHandler(PasswordDismatchException.class)
+    public ResponseEntity<String> passwordDismatch(PasswordDismatchException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+
+    }
+}

@@ -1,5 +1,6 @@
 package com.tfg.reservadeportivas.address.entity;
 
+import com.tfg.reservadeportivas.enums.RoadType;
 import jakarta.persistence.*;
 
 
@@ -18,8 +19,15 @@ public class Address {
     @Column(name = "city", nullable = false)
     private String city;
 
+    @Column(name = "number", nullable = false)
+    private String number;
+
     @Column(name = "postal_code", nullable = false)
     private String postalCode;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "road_tipe", nullable = false)
+    private RoadType roadType;
 
     @Column(name = "latitude", nullable = false)
     private double latitude;
@@ -27,11 +35,12 @@ public class Address {
     @Column(name = "longitude", nullable = false)
     private double longitude;
 
-    public Address(Long id, String street, String city, String postalCode, double latitude, double longitude) {
-        this.id = id;
+    public Address(String street, String city, String postalCode, String number, RoadType roadType, double latitude, double longitude) {
         this.street = street;
         this.city = city;
         this.postalCode = postalCode;
+        this.number= number;
+        this.roadType = roadType;
         this.latitude = latitude;
         this.longitude = longitude;
     }
@@ -85,5 +94,21 @@ public class Address {
 
     public void setLongitude(double longitude) {
         this.longitude = longitude;
+    }
+
+    public String getNumber() {
+        return number;
+    }
+
+    public void setNumber(String number) {
+        this.number = number;
+    }
+
+    public RoadType getRoadType() {
+        return roadType;
+    }
+
+    public void setRoadType(RoadType roadType) {
+        this.roadType = roadType;
     }
 }
