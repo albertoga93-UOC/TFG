@@ -3,6 +3,7 @@ package com.tfg.reservadeportivas.auth.service;
 import com.tfg.reservadeportivas.user.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,7 +23,10 @@ public class JwtService {
     }
 
     private SecretKey getSingningKey(){
-        byte[] keyBytes = SECRET_KEY.getBytes(StandardCharsets.UTF_8);
+        byte[] keyBytes = Decoders.BASE64URL.decode(SECRET_KEY);
+
+        System.out.println("Longitud de SECRET_KEY: " + SECRET_KEY.length());
+        System.out.println("Bytes decodificados: " + keyBytes.length);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 

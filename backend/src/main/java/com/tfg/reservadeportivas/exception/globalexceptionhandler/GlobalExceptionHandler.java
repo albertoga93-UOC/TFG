@@ -1,5 +1,6 @@
 package com.tfg.reservadeportivas.exception.globalexceptionhandler;
 
+import com.tfg.reservadeportivas.exception.exception.InvalidtokenException;
 import com.tfg.reservadeportivas.exception.exception.PasswordDismatchException;
 import com.tfg.reservadeportivas.exception.exception.UserAlredyExitsException;
 import org.springframework.http.HttpStatus;
@@ -38,4 +39,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
 
     }
+
+    @ExceptionHandler(InvalidtokenException.class)
+    public ResponseEntity<String> invalidToken(InvalidtokenException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
 }

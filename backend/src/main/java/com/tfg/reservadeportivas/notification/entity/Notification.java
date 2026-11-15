@@ -20,11 +20,11 @@ public class Notification {
     @Column(name = "type", nullable = false)
     private NotificationType type;
 
-    @Column(name = "messagge", nullable = true)
-    private String messagge;
+    @Column(name = "message", nullable = true)
+    private String message;
 
-    @Column(name = "check", nullable = false)
-    private boolean check;
+    @Column(name = "read", nullable = false)
+    private boolean read;
 
     @Column(name = "creation_date", nullable = false)
     private LocalDateTime creationDate;
@@ -33,11 +33,11 @@ public class Notification {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    public Notification(Long id, NotificationType type, String messagge, boolean check, LocalDateTime creationDate, User user) {
+    public Notification(Long id, NotificationType type, String message, boolean read, LocalDateTime creationDate, User user) {
         this.id = id;
         this.type = type;
-        this.messagge = messagge;
-        this.check = check;
+        this.message = message;
+        this.read = read;
         this.creationDate = creationDate;
         this.user = user;
     }
@@ -62,19 +62,19 @@ public class Notification {
     }
 
     public String getMessagge() {
-        return messagge;
+        return message;
     }
 
     public void setMessagge(String messagge) {
-        this.messagge = messagge;
+        this.message = messagge;
     }
 
     public boolean isCheck() {
-        return check;
+        return read;
     }
 
     public void setCheck(boolean check) {
-        this.check = check;
+        this.read = check;
     }
 
     public LocalDateTime getCreationDate() {

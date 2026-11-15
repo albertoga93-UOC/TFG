@@ -1,27 +1,43 @@
 package com.tfg.reservadeportivas.auth.service;
 
 import com.tfg.reservadeportivas.address.entity.Address;
+import com.tfg.reservadeportivas.auth.dto.ForgotPasswordRequestDto;
+import com.tfg.reservadeportivas.auth.dto.ResetPasswordRequestDto;
+import com.tfg.reservadeportivas.email.emailservice.EmailService;
 import com.tfg.reservadeportivas.exception.exception.PasswordDismatchException;
 import com.tfg.reservadeportivas.exception.exception.UserAlredyExitsException;
 import com.tfg.reservadeportivas.geocoding.dto.GeocodingResponseDto;
 import com.tfg.reservadeportivas.geocoding.service.GeocodingService;
+import com.tfg.reservadeportivas.passwordreset.entity.PasswordResetToken;
+import com.tfg.reservadeportivas.passwordreset.service.PasswordResetService;
 import com.tfg.reservadeportivas.user.dto.UserRequestDto;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Service
 public class AuthService {
 
     private final PasswordEncoder passwordEncoder;
+    private final PasswordResetService passwordResetService;
     private final UserRepository userRepository;
     private final GeocodingService geocodingService;
+    private final EmailService emailService;
 
-    public AuthService(PasswordEncoder passwordEncoder, UserRepository userRepository, GeocodingService geocodingService) {
+    public AuthService(PasswordEncoder passwordEncoder, UserRepository userRepository, GeocodingService geocodingService,
+                       PasswordResetService passwordResetService, EmailService emailService) {
         this.passwordEncoder = passwordEncoder;
         this.userRepository = userRepository;
         this.geocodingService = geocodingService;
+        this.passwordResetService = passwordResetService;
+        this.emailService = emailService;
     }
 
     public void register (UserRequestDto dto){
@@ -63,5 +79,49 @@ public class AuthService {
                 address
         );
         userRepository.save(user);
+    }
+
+    public void forgotPassword(ForgotPasswordRequestDto dto){
+
+        Optional<User> user = userRepository.findByEmail(dto.getEmail());
+
+        if(user.isEmpty()){
+            return;
+        }
+
+        User userentity = user.get();
+
+        String token = passwordResetService.createPasswordResetToken(userentity);
+
+        emailService.sendPasswordResetEmail(
+                userentity.getEmail(),
+                token
+        );
+    }
+
+    @Transactional
+    public String resetPassord(ResetPasswordRequestDto dto){
+
+        String password = dto.getPassword();
+        String validPassword = dto.getValidPassword();
+        PasswordResetToken token = passwordResetService.isValidtoken(dto.getToken());
+        User user = token.getUser();
+
+        if(!password.equals(validPassword)){
+            throw new PasswordDismatchException("Las contraseñas no coinciden");
+        }
+
+        if(passwordEncoder.matches(password, user.getPassword())){
+           throw new PasswordDismatchException("La nueva contraseña no puede ser igual a la anterior");
+        }
+
+        user.setPassword(passwordEncoder.encode(password));
+        userRepository.save(user);
+
+        token.setUsedAt(LocalDateTime.now());
+
+        passwordResetService.updateToken(token);
+
+        return "Contraseña actualizada";
     }
 }

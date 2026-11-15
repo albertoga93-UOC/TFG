@@ -18,6 +18,7 @@ public class UserRequestDto {
             message = "La contraseña debe contener al menos un caracter especial, un numero y una letra mayúscula")
     private String password;
 
+    @NotBlank
     private String validPassword;
 
     @NotBlank(message = "El nombre es obligatorio")
