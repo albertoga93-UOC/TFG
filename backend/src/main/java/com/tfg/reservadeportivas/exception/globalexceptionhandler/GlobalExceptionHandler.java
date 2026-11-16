@@ -1,8 +1,6 @@
 package com.tfg.reservadeportivas.exception.globalexceptionhandler;
 
-import com.tfg.reservadeportivas.exception.exception.InvalidtokenException;
-import com.tfg.reservadeportivas.exception.exception.PasswordDismatchException;
-import com.tfg.reservadeportivas.exception.exception.UserAlredyExitsException;
+import com.tfg.reservadeportivas.exception.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -28,8 +26,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errs);
     }
 
-    @ExceptionHandler(UserAlredyExitsException.class)
-    public ResponseEntity<String> handleUserAlreadyExist(UserAlredyExitsException ex){
+    @ExceptionHandler(UserAlreadyExitsException.class)
+    public ResponseEntity<String> handleUserAlreadyExist(UserAlreadyExitsException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
 
     }
@@ -42,6 +40,16 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvalidtokenException.class)
     public ResponseEntity<String> invalidToken(InvalidtokenException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(UserNotfoundException.class)
+    public ResponseEntity<String> invalidToken(UserNotfoundException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(OwnerException.class)
+    public ResponseEntity<String> invalidToken(OwnerException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 

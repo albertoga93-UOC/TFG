@@ -5,6 +5,7 @@ import com.tfg.reservadeportivas.booking.entity.Booking;
 import com.tfg.reservadeportivas.enums.Rol;
 import com.tfg.reservadeportivas.enums.UserState;
 import com.tfg.reservadeportivas.notification.entity.Notification;
+import com.tfg.reservadeportivas.owner.entity.Owner;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -65,6 +66,9 @@ public class User implements UserDetails {
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @JoinColumn(name = "address_id", unique = true)
     private Address address;
+
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    private Owner owner;
 
     @OneToMany(mappedBy = "user")
     private List<Booking> bookings = new ArrayList<>();
@@ -130,7 +134,7 @@ public class User implements UserDetails {
         return isOwner;
     }
 
-    public void setOwner(boolean owner) {
+    public void setIsOwner(boolean owner) {
         isOwner = owner;
     }
 
@@ -197,6 +201,14 @@ public class User implements UserDetails {
 
     public void setEnabled(boolean enable) {
         isEnabled = enable;
+    }
+
+    public Owner getOwner() {
+        return owner;
+    }
+
+    public void setOwner(Owner owner) {
+        this.owner = owner;
     }
 
     @PrePersist

@@ -4,18 +4,20 @@ import com.tfg.reservadeportivas.address.entity.Address;
 import com.tfg.reservadeportivas.auth.dto.ForgotPasswordRequestDto;
 import com.tfg.reservadeportivas.auth.dto.ResetPasswordRequestDto;
 import com.tfg.reservadeportivas.email.emailservice.EmailService;
+import com.tfg.reservadeportivas.enums.OwneType;
+import com.tfg.reservadeportivas.exception.exception.OwnerException;
 import com.tfg.reservadeportivas.exception.exception.PasswordDismatchException;
-import com.tfg.reservadeportivas.exception.exception.UserAlredyExitsException;
+import com.tfg.reservadeportivas.exception.exception.UserAlreadyExitsException;
 import com.tfg.reservadeportivas.geocoding.dto.GeocodingResponseDto;
 import com.tfg.reservadeportivas.geocoding.service.GeocodingService;
+import com.tfg.reservadeportivas.owner.entity.Owner;
+import com.tfg.reservadeportivas.owner.repository.OwnerRepository;
 import com.tfg.reservadeportivas.passwordreset.entity.PasswordResetToken;
 import com.tfg.reservadeportivas.passwordreset.service.PasswordResetService;
 import com.tfg.reservadeportivas.user.dto.UserRequestDto;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,24 +32,39 @@ public class AuthService {
     private final UserRepository userRepository;
     private final GeocodingService geocodingService;
     private final EmailService emailService;
+    private final OwnerRepository ownerRepository;
 
     public AuthService(PasswordEncoder passwordEncoder, UserRepository userRepository, GeocodingService geocodingService,
-                       PasswordResetService passwordResetService, EmailService emailService) {
+                       PasswordResetService passwordResetService, EmailService emailService, OwnerRepository ownerRepository) {
         this.passwordEncoder = passwordEncoder;
         this.userRepository = userRepository;
         this.geocodingService = geocodingService;
         this.passwordResetService = passwordResetService;
         this.emailService = emailService;
+        this.ownerRepository = ownerRepository;
     }
 
-    public void register (UserRequestDto dto){
+    @Transactional
+    public void register(UserRequestDto dto) {
 
-        if(userRepository.findByEmail(dto.getEmail()).isPresent()){
-            throw new UserAlredyExitsException("El email ya se encuentra registrado.");
+        if (userRepository.findByEmail(dto.getEmail()).isPresent()) {
+            throw new UserAlreadyExitsException("El email ya se encuentra registrado.");
         }
 
-        if(!dto.getPassword().equals(dto.getValidPassword())){
+        if (!dto.getPassword().equals(dto.getValidPassword())) {
             throw new PasswordDismatchException("Las contraseñas no coinciden");
+        }
+
+        if (dto.getOwner() != null) {
+
+            if (dto.getOwner().getOwnerType() == OwneType.COMPANY &&
+                    (dto.getOwner().getBusinessName() == null ||
+                            dto.getOwner().getBusinessName().isBlank())) {
+
+                throw new OwnerException(
+                        "El nombre del negocio es obligatorio para propietarios de tipo empresa"
+                );
+            }
         }
 
         GeocodingResponseDto response = geocodingService.getCoordinates(
@@ -78,7 +95,25 @@ public class AuthService {
                 dto.getPhone(),
                 address
         );
+
         userRepository.save(user);
+
+        if (dto.getOwner() != null) {
+
+            Owner owner = new Owner(
+                    dto.getOwner().getOwnerType(),
+                    dto.getOwner().getNifOrCif(),
+                    dto.getOwner().getBusinessName(),
+                    dto.getOwner().getPhone(),
+                    dto.getOwner().getEmail(),
+                    dto.getOwner().getIban(),
+                    dto.getOwner().getNameIban(),
+                    user
+            );
+
+            user.setOwner(owner);
+            ownerRepository.save(owner);
+        }
     }
 
     public void forgotPassword(ForgotPasswordRequestDto dto){

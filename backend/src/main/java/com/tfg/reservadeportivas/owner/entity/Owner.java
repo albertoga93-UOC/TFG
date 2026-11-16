@@ -26,11 +26,14 @@ public class Owner {
     @Column(name = "nif_cif", nullable = false)
     private String nifOrCif;
 
-    @Column(name = "business_name", nullable = false)
+    @Column(name = "business_name", nullable = true)
     private String businessName;
 
-    @Column(name = "phone")
+    @Column(name = "phone", nullable = false)
     private String phone;
+
+    @Column(name = "owner_mail", nullable = true)
+    private String email;
 
     @Column(name = "iban", nullable = false)
     private String iban;
@@ -45,12 +48,13 @@ public class Owner {
     @OneToMany(mappedBy = "owner")
     private List<SportFacility> sportFacilities = new ArrayList<>();
 
-    public Owner(Long id, OwneType ownerType, String nifOrCif, String businessName, String phone, String iban, String nameIban, User user) {
-        this.id = id;
+    public Owner(OwneType ownerType, String nifOrCif, String businessName, String phone,String email ,String iban,
+                 String nameIban, User user) {
         this.ownerType = ownerType;
         this.nifOrCif = nifOrCif;
         this.businessName = businessName;
         this.phone = phone;
+        this.email= email;
         this.iban = iban;
         this.nameIban = nameIban;
         this.user = user;
@@ -127,6 +131,14 @@ public class Owner {
         return sportFacilities;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public void setSportFacilities(List<SportFacility> sportFacilities) {
         this.sportFacilities = sportFacilities;
     }
@@ -134,5 +146,6 @@ public class Owner {
     @PrePersist
     protected  void onPersist(){
         this.user.setRol(Rol.BOTH);
+        this.user.setIsOwner(true);
     }
 }

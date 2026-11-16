@@ -56,6 +56,10 @@ public class JwtService {
         return getClaims(token).getSubject();
     }
 
+    public String getId(String token){
+        return getClaims(token).getId();
+    }
+
     public boolean isExpiredToken(String token){
         return getClaims(token).getExpiration().before(new Date());
     }

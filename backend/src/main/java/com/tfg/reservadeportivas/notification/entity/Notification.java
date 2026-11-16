@@ -2,6 +2,7 @@ package com.tfg.reservadeportivas.notification.entity;
 
 
 import com.tfg.reservadeportivas.enums.NotificationType;
+import com.tfg.reservadeportivas.enums.NotificationContext;
 import com.tfg.reservadeportivas.user.entity.User;
 import jakarta.persistence.*;
 
@@ -29,17 +30,22 @@ public class Notification {
     @Column(name = "creation_date", nullable = false)
     private LocalDateTime creationDate;
 
+    @Enumerated(EnumType.STRING)
+    private NotificationContext notificationContext;
+
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    public Notification(Long id, NotificationType type, String message, boolean read, LocalDateTime creationDate, User user) {
+    public Notification(Long id, NotificationType type, String message, boolean read, LocalDateTime creationDate,
+                        User user, NotificationContext notificationContext) {
         this.id = id;
         this.type = type;
         this.message = message;
         this.read = read;
         this.creationDate = creationDate;
         this.user = user;
+        this.notificationContext = notificationContext;
     }
 
     public Notification() {
@@ -69,14 +75,6 @@ public class Notification {
         this.message = messagge;
     }
 
-    public boolean isCheck() {
-        return read;
-    }
-
-    public void setCheck(boolean check) {
-        this.read = check;
-    }
-
     public LocalDateTime getCreationDate() {
         return creationDate;
     }
@@ -91,6 +89,30 @@ public class Notification {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public boolean isRead() {
+        return read;
+    }
+
+    public void setRead(boolean read) {
+        this.read = read;
+    }
+
+    public NotificationContext getNotificationContext() {
+        return notificationContext;
+    }
+
+    public void setNotificationContext(NotificationContext notificationContext) {
+        this.notificationContext = notificationContext;
     }
 
     @PrePersist

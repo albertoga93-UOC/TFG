@@ -10,5 +10,6 @@ public enum SportType {
     VOLLEYBALL,
     BADMINTON,
     SQUASH,
-    CLIMBING
+    CLIMBING,
+    SWIMINGPOOL
 }

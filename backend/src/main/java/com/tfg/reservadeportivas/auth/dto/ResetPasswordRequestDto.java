@@ -12,7 +12,7 @@ public class ResetPasswordRequestDto {
     @NotBlank(message = "La contraseña no puede estar vacía")
     @Size(min = 8, message = "La contraseña debe tener como mínimo 8 caracteres")
     @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).+$",
-            message = "La contraseña debe contener al menos un caracter especial, un numero y una letra mayúscula")
+            message = "La contraseña debe contener al menos un caracter especial, un número y una letra mayúscula")
     private String password;
 
     @NotBlank

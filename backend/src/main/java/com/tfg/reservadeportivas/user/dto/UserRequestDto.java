@@ -1,6 +1,7 @@
 package com.tfg.reservadeportivas.user.dto;
 
 import com.tfg.reservadeportivas.address.dto.AddressRequestDto;
+import com.tfg.reservadeportivas.owner.dto.OwnerRequestDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
@@ -36,7 +37,11 @@ public class UserRequestDto {
     @Valid
     private AddressRequestDto address;
 
-    public UserRequestDto(String email, String password, String validPassword, String name, String lastName, String phone, AddressRequestDto address) {
+    @Valid
+    private OwnerRequestDto owner;
+
+    public UserRequestDto(String email, String password, String validPassword, String name, String lastName, String phone,
+                          AddressRequestDto address, OwnerRequestDto owner) {
         this.email = email;
         this.password = password;
         this.validPassword = validPassword;
@@ -44,6 +49,7 @@ public class UserRequestDto {
         this.lastName = lastName;
         this.phone = phone;
         this.address = address;
+        this.owner = owner;
     }
 
     public UserRequestDto() {
@@ -103,5 +109,13 @@ public class UserRequestDto {
 
     public void setAddress(AddressRequestDto address) {
         this.address = address;
+    }
+
+    public OwnerRequestDto getOwner() {
+        return owner;
+    }
+
+    public void setOwner(OwnerRequestDto owner) {
+        this.owner = owner;
     }
 }

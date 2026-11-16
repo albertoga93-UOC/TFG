@@ -1,0 +1,18 @@
+package com.tfg.reservadeportivas.notification;
+
+import com.tfg.reservadeportivas.notification.dto.NotificationResponseDto;
+import com.tfg.reservadeportivas.notification.entity.Notification;
+import org.springframework.stereotype.Component;
+
+@Component
+public class NotificationMapper {
+
+    public NotificationResponseDto notificationToDto(Notification notification){
+        return new NotificationResponseDto(
+                notification.getType().name(),
+                notification.getMessage(),
+                notification.getNotificationContext().getDescription(),
+                notification.isRead()
+        );
+    }
+}
