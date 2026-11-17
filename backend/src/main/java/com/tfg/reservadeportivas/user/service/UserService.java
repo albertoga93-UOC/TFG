@@ -3,10 +3,8 @@ package com.tfg.reservadeportivas.user.service;
 import com.tfg.reservadeportivas.address.dto.AddressUpdateRequestDto;
 import com.tfg.reservadeportivas.enums.NotificationContext;
 import com.tfg.reservadeportivas.enums.OwneType;
-import com.tfg.reservadeportivas.exception.exception.OwnerException;
-import com.tfg.reservadeportivas.exception.exception.PasswordDismatchException;
-import com.tfg.reservadeportivas.exception.exception.UserAlreadyExitsException;
-import com.tfg.reservadeportivas.exception.exception.UserNotfoundException;
+import com.tfg.reservadeportivas.enums.UserState;
+import com.tfg.reservadeportivas.exception.exception.*;
 import com.tfg.reservadeportivas.geocoding.dto.GeocodingResponseDto;
 import com.tfg.reservadeportivas.geocoding.service.GeocodingService;
 import com.tfg.reservadeportivas.notification.NotificationMapper;
@@ -22,10 +20,14 @@ import com.tfg.reservadeportivas.user.dto.UserUpdateRequestDto;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.mapper.UserMapper;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
+import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -109,6 +111,27 @@ public class UserService {
                 .map(notificationMapper::notificationToDto)
                 .toList();
     }
+
+    public void readNotification(User user, Long id){
+        User UserToRepository = userRepository.findByEmail(user.getEmail()).orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+
+        Notification notification = notificationRepository.findByUserAndNotificationById(user, id).orElseThrow(() -> new NotificationException("Notificación no encontrada"));
+
+        notification.setRead(true);
+    }
+
+    @Transactional
+    public void delete(User user){
+        User userToDelete = userRepository.findByEmail(user.getEmail()).orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+
+        userToDelete.setEnabled(false);
+        userToDelete.setTerminationDate(LocalDate.now());
+        userToDelete.setUserState(UserState.DELETED);
+    }
+
+
+
+
 
     /*
     Metodos para la separacion de responsabilidades

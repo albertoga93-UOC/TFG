@@ -54,4 +54,16 @@ public class UserController {
     public ResponseEntity<List<NotificationResponseDto>> getNotification(@AuthenticationPrincipal User user, @RequestParam NotificationContext context){
         return ResponseEntity.status(HttpStatus.OK).body(userService.getNotification(user.getEmail(), context));
     }
+
+    @PatchMapping("/{id}")
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    public ResponseEntity<Void> readNotification(@AuthenticationPrincipal User user, @PathVariable Long id){
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PatchMapping("/delete")
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    public ResponseEntity<Void> delete(@AuthenticationPrincipal User user){
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
 }

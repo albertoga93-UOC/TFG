@@ -6,6 +6,7 @@ import com.tfg.reservadeportivas.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface NotificationRepository extends JpaRepository<Notification, Long> {
 
@@ -13,4 +14,8 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
             User user,
             NotificationContext notificationContext
     );
+
+
+    Optional<Notification> findByUserAndNotificationById(User user, Long id);
+
 }
