@@ -1,6 +1,7 @@
 package com.tfg.reservadeportivas.facility.entity;
 
 import com.tfg.reservadeportivas.address.entity.Address;
+import com.tfg.reservadeportivas.assessment.entity.Assessment;
 import com.tfg.reservadeportivas.availability.entity.BlockTimeSlot;
 import com.tfg.reservadeportivas.booking.entity.Booking;
 import com.tfg.reservadeportivas.enums.SportType;
@@ -72,6 +73,9 @@ public class SportFacility {
 
     @OneToMany(mappedBy = "sportFacility", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BlockTimeSlot> blockTimeSlots = new ArrayList<>();
+
+    @OneToMany(mappedBy = "sportFacility")
+    private List<Assessment> assessments = new ArrayList<>();
 
     public SportFacility(Long id, String name, String description, SportType sportType, int ability,
                          BigDecimal pricePerHour, int minDuration, StateFacility stateFacility, LocalDate registrationDate,
@@ -219,6 +223,14 @@ public class SportFacility {
 
     public void setBlockTimeSlots(List<BlockTimeSlot> blockTimeSlots) {
         this.blockTimeSlots = blockTimeSlots;
+    }
+
+    public List<Assessment> getAssessments() {
+        return assessments;
+    }
+
+    public void setAssessments(List<Assessment> assessments) {
+        this.assessments = assessments;
     }
 
     @PrePersist

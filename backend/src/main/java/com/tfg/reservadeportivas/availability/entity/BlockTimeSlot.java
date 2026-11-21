@@ -4,9 +4,11 @@ package com.tfg.reservadeportivas.availability.entity;
 import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
-@Table(name = "block_time_slot")
+@Table(name = "block_time_slot",
+        indexes = @Index(columnList = "sport_facility_id, date"))
 public class BlockTimeSlot {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -17,10 +19,10 @@ public class BlockTimeSlot {
     private LocalDate date;
 
     @Column(name = "start_hour", nullable = false)
-    private LocalDate startHour;
+    private LocalTime startHour;
 
     @Column(name = "end_hour", nullable = false)
-    private LocalDate endtHour;
+    private LocalTime endHour;
 
     @Column(name = "cause")
     private String cause;
@@ -29,11 +31,11 @@ public class BlockTimeSlot {
     @JoinColumn(name = "sport_facility_id", nullable = false, updatable = false)
     private SportFacility sportFacility;
 
-    public BlockTimeSlot(Long id, LocalDate date, LocalDate startHour, LocalDate endtHour, String cause, SportFacility sportFacility) {
+    public BlockTimeSlot(Long id, LocalDate date, LocalTime startHour, LocalTime endHour, String cause, SportFacility sportFacility) {
         this.id = id;
         this.date = date;
         this.startHour = startHour;
-        this.endtHour = endtHour;
+        this.endHour = endHour;
         this.cause = cause;
         this.sportFacility = sportFacility;
     }
@@ -57,20 +59,20 @@ public class BlockTimeSlot {
         this.date = date;
     }
 
-    public LocalDate getStartHour() {
+    public LocalTime getStartHour() {
         return startHour;
     }
 
-    public void setStartHour(LocalDate startHour) {
+    public void setStartHour(LocalTime startHour) {
         this.startHour = startHour;
     }
 
-    public LocalDate getEndtHour() {
-        return endtHour;
+    public LocalTime getEndHour() {
+        return endHour;
     }
 
-    public void setEndtHour(LocalDate endtHour) {
-        this.endtHour = endtHour;
+    public void setEndHour(LocalTime endHour) {
+        this.endHour = endHour;
     }
 
     public String getCause() {

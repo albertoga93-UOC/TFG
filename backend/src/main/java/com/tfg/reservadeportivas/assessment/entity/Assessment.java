@@ -1,6 +1,7 @@
 package com.tfg.reservadeportivas.assessment.entity;
 
 import com.tfg.reservadeportivas.booking.entity.Booking;
+import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -26,6 +27,10 @@ public class Assessment {
     @OneToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id", nullable = false,unique = true, updatable = false)
     private Booking booking;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sport_facility_id", nullable = false)
+    private SportFacility sportFacility;
 
     public Assessment(Long id, int point, String comment, LocalDateTime date, Booking booking) {
         this.id = id;
@@ -76,5 +81,13 @@ public class Assessment {
 
     public void setBooking(Booking booking) {
         this.booking = booking;
+    }
+
+    public SportFacility getSportFacility() {
+        return sportFacility;
+    }
+
+    public void setSportFacility(SportFacility sportFacility) {
+        this.sportFacility = sportFacility;
     }
 }

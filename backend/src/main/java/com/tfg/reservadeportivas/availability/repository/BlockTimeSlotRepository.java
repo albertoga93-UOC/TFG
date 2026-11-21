@@ -1,7 +1,13 @@
 package com.tfg.reservadeportivas.availability.repository;
 
 import com.tfg.reservadeportivas.availability.entity.BlockTimeSlot;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.time.LocalDate;
+import java.util.List;
+
 public interface BlockTimeSlotRepository extends JpaRepository <BlockTimeSlot, Long>{
+
+    List<BlockTimeSlot> findBySportFacility_IdAndDate(Long id, LocalDate date);
 }

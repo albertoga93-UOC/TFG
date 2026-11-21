@@ -57,4 +57,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> invalidToken(NotificationException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
+
+    @ExceptionHandler(SportFacilityException.class)
+    public ResponseEntity<String> invalidToken(SportFacilityException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
 }
