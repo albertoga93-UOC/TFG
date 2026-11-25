@@ -62,4 +62,20 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> invalidToken(SportFacilityException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
+
+    @ExceptionHandler(OwnerNotFoundException.class)
+    public ResponseEntity<String> invalidToken(OwnerNotFoundException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TimeException.class)
+    public ResponseEntity<String> invalidToken(TimeException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(BookingException.class)
+    public ResponseEntity<String> invalidToken(BookingException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
 }

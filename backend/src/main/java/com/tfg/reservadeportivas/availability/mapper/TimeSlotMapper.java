@@ -12,6 +12,6 @@ public class TimeSlotMapper {
         return new TimeSlotResponseDto(
                 timeSlot.getWeekDay(),
                 timeSlot.getStartHour(),
-                timeSlot.getEndtHour());
+                timeSlot.getEndHour());
     }
 }

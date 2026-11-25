@@ -31,6 +31,13 @@ public class FacilityMapper {
     }
 
     public FacilitiesResponseDto facilityToFacilitesDto(SportFacility facility) {
+
+        List<SportFacilityPhotoResponseDto> photos =
+                facility.getSportFacilityPhotos()
+                        .stream()
+                        .map(facilityPhotoMapper::sportGacilityPhotoToDto)
+                        .toList();
+
         return new FacilitiesResponseDto(
                 facility.getId(),
                 facility.getName(),
@@ -40,7 +47,7 @@ public class FacilityMapper {
                 facility.getPricePerHour(),
                 facility.getMinDuration(),
                 facility.getAddress().getCity(),
-                facility.getSportFacilityPhotos()
+                photos
         );
     }
 

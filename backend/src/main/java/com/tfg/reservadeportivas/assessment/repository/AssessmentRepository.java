@@ -8,4 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface AssessmentRepository extends JpaRepository<Assessment, Long> {
     Page<Assessment> findBySportFacility_IdOrderByDateDesc(
             Long facilityId, Pageable pageable);
+
 }

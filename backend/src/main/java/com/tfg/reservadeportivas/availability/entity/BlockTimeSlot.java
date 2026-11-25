@@ -31,8 +31,7 @@ public class BlockTimeSlot {
     @JoinColumn(name = "sport_facility_id", nullable = false, updatable = false)
     private SportFacility sportFacility;
 
-    public BlockTimeSlot(Long id, LocalDate date, LocalTime startHour, LocalTime endHour, String cause, SportFacility sportFacility) {
-        this.id = id;
+    public BlockTimeSlot(LocalDate date, LocalTime startHour, LocalTime endHour, String cause, SportFacility sportFacility) {
         this.date = date;
         this.startHour = startHour;
         this.endHour = endHour;

@@ -21,8 +21,7 @@ public class SportFacilityPhoto {
     @JoinColumn(name = "sport_facility_id", nullable = false, updatable = false)
     private SportFacility sportFacility;
 
-    public SportFacilityPhoto(Long id, String url, int sortOrder, SportFacility sportFacility) {
-        this.id = id;
+    public SportFacilityPhoto(String url, int sortOrder, SportFacility sportFacility) {
         this.url = url;
         this.sortOrder = sortOrder;
         this.sportFacility = sportFacility;

@@ -50,7 +50,7 @@ public class SportFacility {
     @Column(name = "registration_date", nullable = false)
     private LocalDate registrationDate;
 
-    @Column(name = "termination_date", nullable = false)
+    @Column(name = "termination_date")
     private LocalDate terminationDate;
 
     @OneToMany(mappedBy = "sportFacility")
@@ -77,21 +77,17 @@ public class SportFacility {
     @OneToMany(mappedBy = "sportFacility")
     private List<Assessment> assessments = new ArrayList<>();
 
-    public SportFacility(Long id, String name, String description, SportType sportType, int ability,
-                         BigDecimal pricePerHour, int minDuration, StateFacility stateFacility, LocalDate registrationDate,
-                         LocalDate terminationDate,Owner owner, Address address) {
-        this.id = id;
+    public SportFacility(String name, String description, SportType sportType, int ability,
+                         BigDecimal pricePerHour, int minDuration,
+                         Owner owner) {
         this.name = name;
         this.description = description;
         this.sportType = sportType;
         this.ability = ability;
         this.pricePerHour = pricePerHour;
         this.minDuration = minDuration;
-        this.stateFacility = stateFacility;
-        this.registrationDate = registrationDate;
-        this.terminationDate = terminationDate;
         this.owner = owner;
-        this.address = address;
+
     }
 
     public SportFacility() {
@@ -236,5 +232,7 @@ public class SportFacility {
     @PrePersist
     protected void onPersist(){
         this.registrationDate = LocalDate.now();
+        this.stateFacility = StateFacility.ASSET;
+        this.terminationDate = null;
     }
 }

@@ -36,6 +36,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/search/**").permitAll()
                         /*
 
                         Esto como ejemplo, una vez tenga los endPoitns definidos aqui podre decirle como en el ejemplo de

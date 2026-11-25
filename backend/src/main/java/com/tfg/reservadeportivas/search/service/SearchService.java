@@ -1,6 +1,8 @@
 package com.tfg.reservadeportivas.search.service;
 
+import com.tfg.reservadeportivas.assessment.dto.AssessmentResponseDto;
 import com.tfg.reservadeportivas.assessment.entity.Assessment;
+import com.tfg.reservadeportivas.assessment.mapper.AssessmentMapper;
 import com.tfg.reservadeportivas.assessment.repository.AssessmentRepository;
 import com.tfg.reservadeportivas.availability.dto.AvailabilityResponseDto;
 import com.tfg.reservadeportivas.availability.service.AvailabilityService;
@@ -27,13 +29,16 @@ public class SearchService {
     private final FacilityMapper facilityMapper;
     private final AvailabilityService availabilityService;
     private final AssessmentRepository assessmentRepository;
+    private final AssessmentMapper assessmentMapper;
 
     public SearchService(SportFacilityRepository sportFacilityRepository, FacilityMapper facilityMapper,
-                         AvailabilityService availabilityService, AssessmentRepository assessmentRepository) {
+                         AvailabilityService availabilityService, AssessmentRepository assessmentRepository,
+                         AssessmentMapper assessmentMapper) {
         this.sportFacilityRepository = sportFacilityRepository;
         this.facilityMapper = facilityMapper;
         this.availabilityService = availabilityService;
         this.assessmentRepository = assessmentRepository;
+        this.assessmentMapper = assessmentMapper;
     }
 
     @Transactional(readOnly = true)
@@ -56,7 +61,7 @@ public class SearchService {
             facilities = sportFacilityRepository.findBySportType(sportType, pageable);
 
         } else {
-            facilities = sportFacilityRepository.findAllByCityAndSportType(city, sportType, pageable);
+            facilities = sportFacilityRepository.findAllByCityAndSportType(city, sportType.name(), pageable);
         }
 
         return facilities.map(facilityMapper::facilityToFacilitesDto);
@@ -72,8 +77,14 @@ public class SearchService {
         return facilityMapper.facilityToFacilityDto(sportFacility, assessments.getContent());
     }
 
-
+    @Transactional(readOnly = true)
     public AvailabilityResponseDto getAvailability(Long id, LocalDate date){
         return availabilityService.getAvailability(id, date);
+    }
+
+    public Page<AssessmentResponseDto> getAssessment(Long id, Pageable pageable){
+        Page<Assessment> assessments =assessmentRepository.findBySportFacility_IdOrderByDateDesc(id, pageable);
+
+        return assessments.map(assessmentMapper::assessmentToDto);
     }
 }

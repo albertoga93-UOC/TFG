@@ -1,5 +1,6 @@
 package com.tfg.reservadeportivas.search.controller;
 
+import com.tfg.reservadeportivas.assessment.dto.AssessmentResponseDto;
 import com.tfg.reservadeportivas.availability.dto.AvailabilityResponseDto;
 import com.tfg.reservadeportivas.enums.SportType;
 import com.tfg.reservadeportivas.facility.dto.FacilitiesResponseDto;
@@ -11,6 +12,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -20,10 +23,10 @@ import java.util.List;
 @RequestMapping("/search")
 public class SearchController {
 
-    private final SearchService searchServicec;
+    private final SearchService searchServicece;
 
     public SearchController(SearchService searchService) {
-        this.searchServicec = searchService;
+        this.searchServicece = searchService;
     }
 
     @GetMapping
@@ -32,16 +35,27 @@ public class SearchController {
             @RequestParam(required = false) SportType sportType,
             @PageableDefault(size = 10) Pageable pageable) {
 
-        return ResponseEntity.ok(searchServicec.getFacilities(city, sportType, pageable));
+        return ResponseEntity.ok(searchServicece.getFacilities(city, sportType, pageable));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<FacilityResponseDto> getFacility(@PathVariable Long id){
-        return ResponseEntity.status(HttpStatus.OK).body(searchServicec.getFacility(id));
+        return ResponseEntity.status(HttpStatus.OK).body(searchServicece.getFacility(id));
     }
 
     @GetMapping("/{id}/availability")
     public ResponseEntity<AvailabilityResponseDto> getAvailability(@PathVariable Long id, @RequestParam LocalDate date){
-        return ResponseEntity.status(HttpStatus.OK).body(searchServicec.getAvailability(id, date));
+        return ResponseEntity.status(HttpStatus.OK).body(searchServicece.getAvailability(id, date));
     }
+
+    @GetMapping("/{id}/assessments")
+    public ResponseEntity<Page<AssessmentResponseDto>> getAssessment(
+            @PathVariable Long id, @PageableDefault(size = 10)
+            Pageable pageable){
+
+        return ResponseEntity.status(HttpStatus.OK).body(searchServicece.getAssessment(id, pageable));
+
+    }
+
+
 }

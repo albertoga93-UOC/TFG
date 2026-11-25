@@ -15,7 +15,6 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
             NotificationContext notificationContext
     );
 
-
-    Optional<Notification> findByUserAndNotificationById(User user, Long id);
+    Optional<Notification> findByUserAndId(User user, Long id);
 
 }

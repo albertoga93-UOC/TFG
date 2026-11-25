@@ -112,10 +112,15 @@ public class UserService {
                 .toList();
     }
 
-    public void readNotification(User user, Long id){
-        User UserToRepository = userRepository.findByEmail(user.getEmail()).orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+    @Transactional
+    public void readNotification(User user, Long id) {
 
-        Notification notification = notificationRepository.findByUserAndNotificationById(user, id).orElseThrow(() -> new NotificationException("Notificación no encontrada"));
+        User userToRepository = userRepository.findByEmail(user.getEmail())
+                .orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+
+        Notification notification = notificationRepository
+                .findByUserAndId(userToRepository, id)
+                .orElseThrow(() -> new NotificationException("Notificación no encontrada"));
 
         notification.setRead(true);
     }

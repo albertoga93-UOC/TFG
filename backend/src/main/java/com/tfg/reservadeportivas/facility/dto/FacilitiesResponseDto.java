@@ -25,13 +25,13 @@ public class FacilitiesResponseDto {
 
     private String city;
 
-    private List<SportFacilityPhoto> sportFacilityPhotos = new ArrayList<>();
+    private List<SportFacilityPhotoResponseDto> sportFacilityPhotos = new ArrayList<>();
 
     public FacilitiesResponseDto() {
     }
 
     public FacilitiesResponseDto(Long id, String name, String description, String sportType, int ability,
-                                 BigDecimal pricePerHour, int minDuration, String city, List<SportFacilityPhoto> sportFacilityPhotos) {
+                                 BigDecimal pricePerHour, int minDuration, String city, List<SportFacilityPhotoResponseDto> sportFacilityPhotos) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -107,11 +107,11 @@ public class FacilitiesResponseDto {
         this.city = city;
     }
 
-    public List<SportFacilityPhoto> getSportFacilityPhotos() {
+    public List<SportFacilityPhotoResponseDto> getSportFacilityPhotos() {
         return sportFacilityPhotos;
     }
 
-    public void setSportFacilityPhotos(List<SportFacilityPhoto> sportFacilityPhotos) {
+    public void setSportFacilityPhotos(List<SportFacilityPhotoResponseDto> sportFacilityPhotos) {
         this.sportFacilityPhotos = sportFacilityPhotos;
     }
 }

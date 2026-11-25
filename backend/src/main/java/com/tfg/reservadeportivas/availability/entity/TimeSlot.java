@@ -31,8 +31,7 @@ public class TimeSlot {
     @JoinColumn(name = "sport_facility_id", nullable = false, updatable = false)
     private SportFacility sportFacility;
 
-    public TimeSlot(Long id, DayOfWeek weekDay, LocalTime startHour, LocalTime endHour, SportFacility sportFacility) {
-        this.id = id;
+    public TimeSlot(DayOfWeek weekDay, LocalTime startHour, LocalTime endHour, SportFacility sportFacility) {
         this.weekDay = weekDay;
         this.startHour = startHour;
         this.endHour = endHour;

@@ -15,4 +15,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             LocalDateTime startOfDay,
             BookingState state
     );
+
+    List<Booking> findBySportFacilityIdAndState(
+            Long sportFacilityId,
+            BookingState state
+    );
 }
