@@ -24,26 +24,35 @@ public class Pay {
     @Column(name = "state", nullable = false)
     private PayState state;
 
-    @Column(name = "pay_date", nullable = false)
+    @Column(name = "pay_date", nullable = true)
     private LocalDateTime payDate;
 
-    @Column(name = "refunded_date")
+    @Column(name = "creation_date", nullable = false)
+    private LocalDateTime creationDate;
+
+    @Column(name = "refunded_date", nullable = false)
     private LocalDateTime refundedDate;
 
     @OneToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id", nullable = false, unique = true, updatable = false)
     private Booking booking;
 
-    public Pay(Long id, BigDecimal amount, PayState state, LocalDateTime payDate, LocalDateTime refundedDate, Booking booking) {
-        this.id = id;
+    public Pay(BigDecimal amount, PayState state, LocalDateTime refundedDate, Booking booking) {
         this.amount = amount;
         this.state = state;
-        this.payDate = payDate;
         this.refundedDate = refundedDate;
         this.booking = booking;
     }
 
     public Pay() {
+    }
+
+    public LocalDateTime getCreationDate() {
+        return creationDate;
+    }
+
+    public void setCreationDate(LocalDateTime creationDate) {
+        this.creationDate = creationDate;
     }
 
     public Long getId() {
@@ -96,6 +105,6 @@ public class Pay {
 
     @PrePersist
     protected void onPersist(){
-        this.payDate = LocalDateTime.now();
+        this.creationDate = LocalDateTime.now();
     }
 }

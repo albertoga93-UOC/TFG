@@ -2,7 +2,7 @@ package com.tfg.reservadeportivas.enums;
 
 public enum NotificationContext {
     OWNER("owner"),
-    CLIENT("client");
+    CUSTOMER("customer");
 
     private String description;
 

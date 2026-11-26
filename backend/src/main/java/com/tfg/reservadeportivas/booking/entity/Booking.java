@@ -4,6 +4,7 @@ package com.tfg.reservadeportivas.booking.entity;
 import com.tfg.reservadeportivas.enums.BookingState;
 import com.tfg.reservadeportivas.enums.Rol;
 import com.tfg.reservadeportivas.facility.entity.SportFacility;
+import com.tfg.reservadeportivas.payment.entity.Pay;
 import com.tfg.reservadeportivas.user.entity.User;
 import jakarta.persistence.*;
 
@@ -28,9 +29,6 @@ public class Booking {
     @Column(name = "price",precision = 10, scale = 2, nullable = false)
     private BigDecimal price;
 
-    @Column(name = "total_price",precision = 10, scale = 2, nullable = false)
-    private BigDecimal totalPrice;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "state", nullable = false)
     private BookingState state;
@@ -53,17 +51,17 @@ public class Booking {
     @JoinColumn(name = "sport_facility_id", nullable = false, updatable = false)
     private SportFacility sportFacility;
 
+    @OneToOne(fetch = FetchType.LAZY, mappedBy = "booking")
+    private Pay pay;
 
-    public Booking(Long id, LocalDateTime startBooking, LocalDateTime endBooking, BigDecimal price, BigDecimal totalPrice,
-                   BookingState state, LocalDateTime creationDate, Rol canceledBy, LocalDateTime canceledDate, User user,
-                   SportFacility sportFacility) {
-        this.id = id;
+
+
+    public Booking(LocalDateTime startBooking, LocalDateTime endBooking, BigDecimal price, BookingState state,
+                   Rol canceledBy, LocalDateTime canceledDate, User user, SportFacility sportFacility) {
         this.startBooking = startBooking;
         this.endBooking = endBooking;
         this.price = price;
-        this.totalPrice = totalPrice;
         this.state = state;
-        this.creationDate = creationDate;
         this.canceledBy = canceledBy;
         this.canceledDate = canceledDate;
         this.user = user;
@@ -103,14 +101,6 @@ public class Booking {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
-    }
-
-    public BigDecimal getTotalPrice() {
-        return totalPrice;
-    }
-
-    public void setTotalPrice(BigDecimal totalPrice) {
-        this.totalPrice = totalPrice;
     }
 
     public BookingState getState() {
@@ -159,6 +149,14 @@ public class Booking {
 
     public void setSportFacility(SportFacility sportFacility) {
         this.sportFacility = sportFacility;
+    }
+
+    public Pay getPay() {
+        return pay;
+    }
+
+    public void setPay(Pay pay) {
+        this.pay = pay;
     }
 
     @PrePersist

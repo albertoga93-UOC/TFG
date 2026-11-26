@@ -33,48 +33,53 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(PasswordDismatchException.class)
-    public ResponseEntity<String> passwordDismatch(PasswordDismatchException ex){
+    public ResponseEntity<String> handlepasswordDismatch(PasswordDismatchException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
 
     }
 
     @ExceptionHandler(InvalidtokenException.class)
-    public ResponseEntity<String> invalidToken(InvalidtokenException ex){
+    public ResponseEntity<String> handleinvalidToken(InvalidtokenException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
     @ExceptionHandler(UserNotfoundException.class)
-    public ResponseEntity<String> invalidToken(UserNotfoundException ex){
+    public ResponseEntity<String> handleUserNotfound(UserNotfoundException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
     @ExceptionHandler(OwnerException.class)
-    public ResponseEntity<String> invalidToken(OwnerException ex){
+    public ResponseEntity<String> handleOwner(OwnerException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
     @ExceptionHandler(NotificationException.class)
-    public ResponseEntity<String> invalidToken(NotificationException ex){
+    public ResponseEntity<String> handleNotification(NotificationException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
     @ExceptionHandler(SportFacilityException.class)
-    public ResponseEntity<String> invalidToken(SportFacilityException ex){
+    public ResponseEntity<String> handleSportFacility(SportFacilityException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
     @ExceptionHandler(OwnerNotFoundException.class)
-    public ResponseEntity<String> invalidToken(OwnerNotFoundException ex){
+    public ResponseEntity<String> handleOwnerNotFound(OwnerNotFoundException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
     @ExceptionHandler(TimeException.class)
-    public ResponseEntity<String> invalidToken(TimeException ex){
+    public ResponseEntity<String> handleTime(TimeException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
     @ExceptionHandler(BookingException.class)
-    public ResponseEntity<String> invalidToken(BookingException ex){
+    public ResponseEntity<String> handleBooking(BookingException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(PayException.class)
+    public ResponseEntity<String> handlePay(PayException ex){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 
