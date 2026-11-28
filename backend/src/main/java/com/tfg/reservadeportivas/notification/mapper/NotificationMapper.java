@@ -1,4 +1,4 @@
-package com.tfg.reservadeportivas.notification;
+package com.tfg.reservadeportivas.notification.mapper;
 
 import com.tfg.reservadeportivas.notification.dto.NotificationResponseDto;
 import com.tfg.reservadeportivas.notification.entity.Notification;

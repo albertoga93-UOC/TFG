@@ -5,6 +5,7 @@ import com.tfg.reservadeportivas.auth.dto.ForgotPasswordRequestDto;
 import com.tfg.reservadeportivas.auth.dto.ResetPasswordRequestDto;
 import com.tfg.reservadeportivas.email.emailservice.EmailService;
 import com.tfg.reservadeportivas.enums.OwneType;
+import com.tfg.reservadeportivas.enums.UserState;
 import com.tfg.reservadeportivas.exception.exception.OwnerException;
 import com.tfg.reservadeportivas.exception.exception.PasswordDismatchException;
 import com.tfg.reservadeportivas.exception.exception.UserAlreadyExitsException;
@@ -47,7 +48,10 @@ public class AuthService {
     @Transactional
     public void register(UserRequestDto dto) {
 
-        if (userRepository.findByEmail(dto.getEmail()).isPresent()) {
+        Optional<User> existingUser = userRepository.findByEmail(dto.getEmail());
+
+        if (existingUser.isPresent() &&
+                existingUser.get().getUserState() != UserState.DELETED) {
             throw new UserAlreadyExitsException("El email ya se encuentra registrado.");
         }
 
@@ -56,7 +60,6 @@ public class AuthService {
         }
 
         if (dto.getOwner() != null) {
-
             if (dto.getOwner().getOwnerType() == OwneType.COMPANY &&
                     (dto.getOwner().getBusinessName() == null ||
                             dto.getOwner().getBusinessName().isBlank())) {
@@ -75,7 +78,7 @@ public class AuthService {
                 dto.getAddress().getPostalCode()
         );
 
-        String encriptPassword = passwordEncoder.encode(dto.getPassword());
+        String encryptedPassword = passwordEncoder.encode(dto.getPassword());
 
         Address address = new Address(
                 dto.getAddress().getStreet(),
@@ -87,9 +90,64 @@ public class AuthService {
                 Double.parseDouble(response.getLon())
         );
 
+        if (existingUser.isPresent()) {
+
+            User user = existingUser.get();
+
+            user.setName(dto.getName());
+            user.setLastName(dto.getLastName());
+            user.setPhone(dto.getPhone());
+            user.setPassword(encryptedPassword);
+
+            Address oldAddress = user.getAddress();
+            oldAddress.setStreet(address.getStreet());
+            oldAddress.setCity(address.getCity());
+            oldAddress.setPostalCode(address.getPostalCode());
+            oldAddress.setNumber(address.getNumber());
+            oldAddress.setRoadType(address.getRoadType());
+            oldAddress.setLatitude(address.getLatitude());
+            oldAddress.setLongitude(address.getLongitude());
+
+            user.setUserState(UserState.ASSET);
+            user.setEnabled(true);
+            user.setTerminationDate(null);
+
+            if (dto.getOwner() != null) {
+
+                Owner owner = user.getOwner();
+
+                if (owner == null) {
+                    owner = new Owner(
+                            dto.getOwner().getOwnerType(),
+                            dto.getOwner().getNifOrCif(),
+                            dto.getOwner().getBusinessName(),
+                            dto.getOwner().getPhone(),
+                            dto.getOwner().getEmail(),
+                            dto.getOwner().getIban(),
+                            dto.getOwner().getNameIban(),
+                            user
+                    );
+
+                    user.setOwner(owner);
+                    ownerRepository.save(owner);
+
+                } else {
+                    owner.setOwnerType(dto.getOwner().getOwnerType());
+                    owner.setNifOrCif(dto.getOwner().getNifOrCif());
+                    owner.setBusinessName(dto.getOwner().getBusinessName());
+                    owner.setPhone(dto.getOwner().getPhone());
+                    owner.setEmail(dto.getOwner().getEmail());
+                    owner.setIban(dto.getOwner().getIban());
+                    owner.setNameIban(dto.getOwner().getNameIban());
+                }
+            }
+
+            return;
+        }
+
         User user = new User(
                 dto.getEmail(),
-                encriptPassword,
+                encryptedPassword,
                 dto.getName(),
                 dto.getLastName(),
                 dto.getPhone(),

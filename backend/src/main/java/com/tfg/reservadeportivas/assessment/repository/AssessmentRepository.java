@@ -9,4 +9,6 @@ public interface AssessmentRepository extends JpaRepository<Assessment, Long> {
     Page<Assessment> findBySportFacility_IdOrderByDateDesc(
             Long facilityId, Pageable pageable);
 
+    boolean existsByBookingId(Long bookingId);
+
 }

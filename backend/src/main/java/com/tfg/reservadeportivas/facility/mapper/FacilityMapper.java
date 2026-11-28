@@ -1,5 +1,7 @@
 package com.tfg.reservadeportivas.facility.mapper;
 
+import com.tfg.reservadeportivas.admin.dto.FacilitiesAdmindResponseDto;
+import com.tfg.reservadeportivas.admin.dto.FacilityToAdminResponseDto;
 import com.tfg.reservadeportivas.assessment.dto.AssessmentResponseDto;
 import com.tfg.reservadeportivas.assessment.entity.Assessment;
 import com.tfg.reservadeportivas.assessment.mapper.AssessmentMapper;
@@ -13,6 +15,7 @@ import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import com.tfg.reservadeportivas.facility.entity.SportFacilityPhoto;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -80,6 +83,34 @@ public class FacilityMapper {
                 sportFacilityPhotoResponseDtos,
                 timeSlotResponseDtos);
     }
+
+    public FacilitiesAdmindResponseDto facilitiesToAdminToDto(SportFacility facility){
+        return new FacilitiesAdmindResponseDto(
+                facility.getId(),
+                facility.getName(),
+                facility.getAddress().getCity(),
+                facility.getOwner().getBusinessName(),
+                facility.getOwner().getPhone(),
+                facility.getOwner().getEmail()
+        );
+    }
+
+    public FacilityToAdminResponseDto facilityToAdminDto(SportFacility facility){
+        return new FacilityToAdminResponseDto(
+                facility.getId(),
+                facility.getName(),
+                facility.getDescription(),
+                facility.getAddress().getCity(),
+                facility.getOwner().getBusinessName(),
+                facility.getOwner().getPhone(),
+                facility.getOwner().getEmail(),
+                facility.getSportType().name(),
+                facility.getAbility(),
+                facility.getPricePerHour(),
+                facility.getMinDuration()
+        );
+    }
+
 }
 
 

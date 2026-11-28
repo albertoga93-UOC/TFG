@@ -37,13 +37,11 @@ public class Notification {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    public Notification(Long id, NotificationType type, String message, boolean read, LocalDateTime creationDate,
-                        User user, NotificationContext notificationContext) {
-        this.id = id;
+    public Notification(NotificationType type, String message, boolean read, User user, NotificationContext notificationContext) {
+
         this.type = type;
         this.message = message;
         this.read = read;
-        this.creationDate = creationDate;
         this.user = user;
         this.notificationContext = notificationContext;
     }

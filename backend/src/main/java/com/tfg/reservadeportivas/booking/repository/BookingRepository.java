@@ -20,4 +20,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             Long sportFacilityId,
             BookingState state
     );
+
+    List<Booking> findByStateAndEndBookingLessThanEqual(
+            BookingState state,
+            LocalDateTime date
+    );
 }

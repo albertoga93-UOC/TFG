@@ -15,6 +15,7 @@ import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import com.tfg.reservadeportivas.facility.repository.SportFacilityRepository;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -101,6 +102,17 @@ public class BookiengService {
         Booking savedBooking = bookingRepository.save(booking);
 
         return savedBooking.getId();
+    }
+
+    @Transactional
+    @Scheduled(cron = "0 */30 * * * *")
+    public void completeBookings(){
+
+        List<Booking> bookings = bookingRepository.findByStateAndEndBookingLessThanEqual(BookingState.CONFIRMED, LocalDateTime.now());
+
+        for(Booking booking : bookings){
+            booking.setState(BookingState.COMPLETED);
+        }
     }
 }
 

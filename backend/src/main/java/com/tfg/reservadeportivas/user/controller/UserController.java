@@ -2,9 +2,8 @@ package com.tfg.reservadeportivas.user.controller;
 
 import com.tfg.reservadeportivas.enums.NotificationContext;
 import com.tfg.reservadeportivas.notification.dto.NotificationResponseDto;
-import com.tfg.reservadeportivas.user.dto.UpdatePasswordRequestDto;
-import com.tfg.reservadeportivas.user.dto.UserResponseDto;
-import com.tfg.reservadeportivas.user.dto.UserUpdateRequestDto;
+import com.tfg.reservadeportivas.owner.dto.CanceledBookingRequestDto;
+import com.tfg.reservadeportivas.user.dto.*;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.service.UserService;
 import jakarta.validation.Valid;
@@ -58,12 +57,41 @@ public class UserController {
     @PatchMapping("/{id}")
     @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
     public ResponseEntity<Void> readNotification(@AuthenticationPrincipal User user, @PathVariable Long id){
+        userService.readNotification(user, id);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
     @PatchMapping("/delete")
     @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
     public ResponseEntity<Void> delete(@AuthenticationPrincipal User user){
+        userService.delete(user);
         return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @GetMapping("/booking")
+    public ResponseEntity<List<UserBookingResponseDto>> getBooking(@AuthenticationPrincipal User user){
+        return ResponseEntity.ok().body(userService.getBooking(user.getId()));
+    }
+
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @PatchMapping("/{bookingId}/cancel")
+    public ResponseEntity<Void> cancelBooking(@AuthenticationPrincipal User user, @PathVariable Long bookingId,@Valid
+                                              @RequestBody CanceledBookingRequestDto dto){
+        userService.cancelBooking(user.getId(), bookingId, dto);
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @GetMapping("/booking/to-assess")
+    public ResponseEntity<List<UserBookingResponseDto>> getBookingToAssesment(@AuthenticationPrincipal User user){
+        return ResponseEntity.ok().body(userService.getBookingToAssessment(user.getId()));
+    }
+
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @PostMapping("/{bookingId}/assess")
+    public ResponseEntity<Void> assessBooking(@AuthenticationPrincipal User user, @PathVariable Long bookingId,@Valid @RequestBody AssesmentRequestDto dto){
+        userService.assessBooking(user.getId(), bookingId, dto);
+        return ResponseEntity.ok().build();
     }
 }

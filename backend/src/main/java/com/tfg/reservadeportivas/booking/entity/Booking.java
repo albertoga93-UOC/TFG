@@ -2,6 +2,7 @@ package com.tfg.reservadeportivas.booking.entity;
 
 
 import com.tfg.reservadeportivas.enums.BookingState;
+import com.tfg.reservadeportivas.enums.CanceledBy;
 import com.tfg.reservadeportivas.enums.Rol;
 import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import com.tfg.reservadeportivas.payment.entity.Pay;
@@ -38,7 +39,7 @@ public class Booking {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "canceled_by")
-    private Rol canceledBy;
+    private CanceledBy canceledBy;
 
     @Column(name = "canceled_date")
     private LocalDateTime canceledDate;
@@ -57,7 +58,7 @@ public class Booking {
 
 
     public Booking(LocalDateTime startBooking, LocalDateTime endBooking, BigDecimal price, BookingState state,
-                   Rol canceledBy, LocalDateTime canceledDate, User user, SportFacility sportFacility) {
+                   CanceledBy canceledBy, LocalDateTime canceledDate, User user, SportFacility sportFacility) {
         this.startBooking = startBooking;
         this.endBooking = endBooking;
         this.price = price;
@@ -119,11 +120,11 @@ public class Booking {
         this.creationDate = creationDate;
     }
 
-    public Rol getCanceledBy() {
+    public CanceledBy getCanceledBy() {
         return canceledBy;
     }
 
-    public void setCanceledBy(Rol canceledBy) {
+    public void setCanceledBy(CanceledBy canceledBy) {
         this.canceledBy = canceledBy;
     }
 

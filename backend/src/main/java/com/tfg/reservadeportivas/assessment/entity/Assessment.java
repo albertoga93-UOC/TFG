@@ -32,12 +32,11 @@ public class Assessment {
     @JoinColumn(name = "sport_facility_id", nullable = false)
     private SportFacility sportFacility;
 
-    public Assessment(Long id, int point, String comment, LocalDateTime date, Booking booking) {
-        this.id = id;
+    public Assessment(int point, String comment, Booking booking, SportFacility sportFacility) {
         this.point = point;
         this.comment = comment;
-        this.date = date;
         this.booking = booking;
+        this.sportFacility = sportFacility;
     }
 
     public Assessment() {
@@ -89,5 +88,10 @@ public class Assessment {
 
     public void setSportFacility(SportFacility sportFacility) {
         this.sportFacility = sportFacility;
+    }
+
+    @PrePersist
+    public void Onpersit(){
+        this.date = LocalDateTime.now();
     }
 }

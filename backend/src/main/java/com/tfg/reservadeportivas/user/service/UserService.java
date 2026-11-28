@@ -1,33 +1,35 @@
 package com.tfg.reservadeportivas.user.service;
 
 import com.tfg.reservadeportivas.address.dto.AddressUpdateRequestDto;
-import com.tfg.reservadeportivas.enums.NotificationContext;
-import com.tfg.reservadeportivas.enums.OwneType;
-import com.tfg.reservadeportivas.enums.UserState;
+import com.tfg.reservadeportivas.assessment.entity.Assessment;
+import com.tfg.reservadeportivas.assessment.repository.AssessmentRepository;
+import com.tfg.reservadeportivas.booking.entity.Booking;
+import com.tfg.reservadeportivas.booking.repository.BookingRepository;
+import com.tfg.reservadeportivas.enums.*;
 import com.tfg.reservadeportivas.exception.exception.*;
 import com.tfg.reservadeportivas.geocoding.dto.GeocodingResponseDto;
 import com.tfg.reservadeportivas.geocoding.service.GeocodingService;
-import com.tfg.reservadeportivas.notification.NotificationMapper;
+import com.tfg.reservadeportivas.messaging.event.BookingCanceledEvent;
+import com.tfg.reservadeportivas.notification.mapper.NotificationMapper;
 import com.tfg.reservadeportivas.notification.dto.NotificationResponseDto;
 import com.tfg.reservadeportivas.notification.entity.Notification;
 import com.tfg.reservadeportivas.notification.repository.NotificationRepository;
+import com.tfg.reservadeportivas.owner.dto.CanceledBookingRequestDto;
 import com.tfg.reservadeportivas.owner.dto.OwnerUpdateRequestDto;
 import com.tfg.reservadeportivas.owner.entity.Owner;
 import com.tfg.reservadeportivas.owner.repository.OwnerRepository;
-import com.tfg.reservadeportivas.user.dto.UpdatePasswordRequestDto;
-import com.tfg.reservadeportivas.user.dto.UserResponseDto;
-import com.tfg.reservadeportivas.user.dto.UserUpdateRequestDto;
+import com.tfg.reservadeportivas.user.dto.*;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.mapper.UserMapper;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
-import jakarta.persistence.Column;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -40,10 +42,14 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final NotificationMapper notificationMapper;
     private final NotificationRepository notificationRepository;
+    private final BookingRepository bookingRepository;
+    private final ApplicationEventPublisher eventPublisher;
+    private final AssessmentRepository assessmentRepository;
 
     public UserService(UserRepository userRepository, UserMapper userMapper, GeocodingService geocodingService,
                        OwnerRepository ownerRepository, PasswordEncoder passwordEncoder, NotificationMapper notificationMapper,
-                       NotificationRepository notificationRepository) {
+                       NotificationRepository notificationRepository, BookingRepository bookingRepository,
+                       ApplicationEventPublisher eventPublisher, AssessmentRepository assessmentRepository) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
         this.geocodingService = geocodingService;
@@ -51,6 +57,9 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
         this.notificationMapper = notificationMapper;
         this.notificationRepository = notificationRepository;
+        this.bookingRepository = bookingRepository;
+        this.eventPublisher = eventPublisher;
+        this.assessmentRepository = assessmentRepository;
     }
     @Transactional
     public UserResponseDto getUser(String email){
@@ -134,8 +143,98 @@ public class UserService {
         userToDelete.setUserState(UserState.DELETED);
     }
 
+    @Transactional(readOnly = true)
+    public List<UserBookingResponseDto> getBooking(Long userId){
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
 
 
+        List<Booking> bookings = user.getBookings().stream()
+                .filter(bk -> bk.getState() == BookingState.CONFIRMED || bk.getState() == BookingState.PENDING)
+                .toList();
+
+        return bookings.stream()
+                .map(booking -> userMapper.userBookingToDto(
+                        booking,
+                        assessmentRepository.existsByBookingId(booking.getId())
+                ))
+                .toList();
+    }
+
+    @Transactional
+    public void cancelBooking(Long userId, Long bookingId, CanceledBookingRequestDto dto){
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+
+        Booking booking = bookingRepository.findById(bookingId).orElseThrow(() -> new BookingException("Reserva no encontrada"));
+
+        if(!user.getId().equals(booking.getUser().getId())){
+            throw new AccessDeniedException("No tienes permiso para cancelar esta reserva");
+        }
+
+        booking.setState(BookingState.CANCELED);
+        booking.setCanceledBy(CanceledBy.CUSTOMER);
+        booking.setCanceledDate(LocalDateTime.now());
+
+        BookingCanceledEvent event = new BookingCanceledEvent(
+                bookingId,
+                booking.getUser().getId(),
+                booking.getSportFacility().getOwner().getId(),
+                booking.getSportFacility().getName(),
+                booking.getStartBooking(),
+                booking.getEndBooking(),
+                LocalDateTime.now(),
+                dto.getMessage().isEmpty() || dto.getMessage().isBlank() ? null : dto.getMessage(),
+                CanceledBy.CUSTOMER
+        );
+
+        eventPublisher.publishEvent(event);
+
+    }
+
+    @Transactional(readOnly = true)
+    public List<UserBookingResponseDto> getBookingToAssessment(Long userId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+
+        List<Booking> bookings = user.getBookings().stream()
+                .filter(bk -> bk.getState() == BookingState.COMPLETED)
+                .filter(bk -> !assessmentRepository.existsByBookingId(bk.getId()))
+                .toList();
+
+        return bookings.stream()
+                .map(booking -> userMapper.userBookingToDto(booking, false))
+                .toList();
+    }
+
+    @Transactional
+    public void assessBooking(Long userId, Long bookingId, AssesmentRequestDto dto){
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+
+        Booking booking = bookingRepository.findById(bookingId).orElseThrow(() -> new BookingException("Reserva no encontrada"));
+
+        if(assessmentRepository.existsByBookingId(booking.getId())){
+            throw new AssessException("No puedes volver a valorar esta reserva");
+        }
+
+        if (!booking.getUser().getId().equals(user.getId())) {
+            throw new AssessException("Esta reserva no pertenece al usuario");
+        }
+
+        if (booking.getState() != BookingState.COMPLETED) {
+            throw new BookingException("Solo puedes valorar reservas completadas");
+        }
+
+        Assessment assessment = new Assessment(
+                dto.getPoint(),
+                dto.getComment(),
+                booking,
+                booking.getSportFacility()
+        );
+
+        booking.getSportFacility().getAssessments().add(assessment);
+        assessmentRepository.save(assessment);
+
+    }
 
 
     /*
