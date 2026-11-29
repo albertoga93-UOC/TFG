@@ -15,6 +15,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/facility")
@@ -28,15 +31,19 @@ public class SportFacilityController {
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @PostMapping
-    public ResponseEntity<Void> createSportFacility(@AuthenticationPrincipal User user, @Valid @RequestBody SportfacilityRequestDto dto){
-        sportFacilityService.createSportFacility(user.getId(), dto);
+    public ResponseEntity<Void> createSportFacility(@AuthenticationPrincipal User user,
+                                                    @Valid @RequestPart("data") SportfacilityRequestDto dto,
+                                                    @RequestPart(value = "photo", required = false) List<MultipartFile> photos){
+        sportFacilityService.createSportFacility(user.getId(), dto, photos);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @PatchMapping("/{id}")
-    public ResponseEntity<Void> updateFacility(@AuthenticationPrincipal User user, @PathVariable Long id, @Valid @RequestBody UpdateFacilitySportRequestDto dto){
-        sportFacilityService.updateFacility(user.getId(), id, dto);
+    public ResponseEntity<Void> updateFacility(@AuthenticationPrincipal User user, @PathVariable Long id,
+                                               @Valid @RequestPart("data") UpdateFacilitySportRequestDto dto,
+                                               @RequestPart(value = "photo", required = false)List<MultipartFile> photos){
+        sportFacilityService.updateFacility(user.getId(), id, dto, photos);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 

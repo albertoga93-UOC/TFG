@@ -37,10 +37,6 @@ public class SportfacilityRequestDto {
     private AddressRequestDto address;
 
     @Valid
-    @Size(max = 7, message = "El máximo de fotografías permitido son 7")
-    private List<SportFacilityPhotoRequestDto> sportFacilityPhotos = new ArrayList<>();
-
-    @Valid
     @NotEmpty(message = "El horario de apertura es obligatorio")
     private List<TimeSlotRequestDto> timeSlots = new ArrayList<>();
 
@@ -49,8 +45,7 @@ public class SportfacilityRequestDto {
 
     public SportfacilityRequestDto(String name, String description, SportType sportType, Integer ability,
                                    BigDecimal pricePerHour, Integer minDuration, AddressRequestDto address,
-                                   List<SportFacilityPhotoRequestDto> sportFacilityPhotos, List<TimeSlotRequestDto> timeSlots,
-                                   List<BlocktimeSlotRequestDto> blockTimeSlots) {
+                                   List<TimeSlotRequestDto> timeSlots, List<BlocktimeSlotRequestDto> blockTimeSlots) {
         this.name = name;
         this.description = description;
         this.sportType = sportType;
@@ -58,7 +53,6 @@ public class SportfacilityRequestDto {
         this.pricePerHour = pricePerHour;
         this.minDuration = minDuration;
         this.address = address;
-        this.sportFacilityPhotos = sportFacilityPhotos;
         this.timeSlots = timeSlots;
         this.blockTimeSlots = blockTimeSlots;
     }
@@ -120,14 +114,6 @@ public class SportfacilityRequestDto {
 
     public void setAddress(AddressRequestDto address) {
         this.address = address;
-    }
-
-    public List<SportFacilityPhotoRequestDto> getSportFacilityPhotos() {
-        return sportFacilityPhotos;
-    }
-
-    public void setSportFacilityPhotos(List<SportFacilityPhotoRequestDto> sportFacilityPhotos) {
-        this.sportFacilityPhotos = sportFacilityPhotos;
     }
 
     public List<TimeSlotRequestDto> getTimeSlots() {

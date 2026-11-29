@@ -29,20 +29,14 @@ public class UpdateFacilitySportRequestDto {
     @NotNull(message = "La dirección de la instalación es obligatoria")
     private AddressRequestDto address;
 
-    @Valid
-    @Size(max = 7, message = "El máximo de fotografías permitido son 7")
-    private List<SportFacilityPhotoRequestDto> sportFacilityPhotos = new ArrayList<>();
-
     public UpdateFacilitySportRequestDto(String name, String description, SportType sportType, Integer ability,
-                                         BigDecimal pricePerHour, AddressRequestDto address,
-                                         List<SportFacilityPhotoRequestDto> sportFacilityPhotos) {
+                                         BigDecimal pricePerHour, AddressRequestDto address) {
         this.name = name;
         this.description = description;
         this.sportType = sportType;
         this.ability = ability;
         this.pricePerHour = pricePerHour;
         this.address = address;
-        this.sportFacilityPhotos = sportFacilityPhotos;
     }
 
     public UpdateFacilitySportRequestDto() {
@@ -96,11 +90,4 @@ public class UpdateFacilitySportRequestDto {
         this.address = address;
     }
 
-    public List<SportFacilityPhotoRequestDto> getSportFacilityPhotos() {
-        return sportFacilityPhotos;
-    }
-
-    public void setSportFacilityPhotos(List<SportFacilityPhotoRequestDto> sportFacilityPhotos) {
-        this.sportFacilityPhotos = sportFacilityPhotos;
-    }
 }

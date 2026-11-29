@@ -11,6 +11,9 @@ public class SportFacilityPhoto {
     @Column(name = "id")
     private Long id;
 
+    @Column(name = "clodinary_id")
+    private String idCloudinary;
+
     @Column(name = "url", nullable = false)
     private String url;
 
@@ -21,8 +24,9 @@ public class SportFacilityPhoto {
     @JoinColumn(name = "sport_facility_id", nullable = false, updatable = false)
     private SportFacility sportFacility;
 
-    public SportFacilityPhoto(String url, int sortOrder, SportFacility sportFacility) {
+    public SportFacilityPhoto(String url,String idCloudinary, int sortOrder, SportFacility sportFacility) {
         this.url = url;
+        this.idCloudinary = idCloudinary;
         this.sortOrder = sortOrder;
         this.sportFacility = sportFacility;
     }
@@ -60,5 +64,13 @@ public class SportFacilityPhoto {
 
     public void setSportFacility(SportFacility sportFacility) {
         this.sportFacility = sportFacility;
+    }
+
+    public String getIdCloudinary() {
+        return idCloudinary;
+    }
+
+    public void setIdCloudinary(String idCloudinary) {
+        this.idCloudinary = idCloudinary;
     }
 }

@@ -9,6 +9,8 @@ import com.tfg.reservadeportivas.availability.entity.TimeSlot;
 import com.tfg.reservadeportivas.availability.repository.BlockTimeSlotRepository;
 import com.tfg.reservadeportivas.booking.entity.Booking;
 import com.tfg.reservadeportivas.booking.repository.BookingRepository;
+import com.tfg.reservadeportivas.cloudinary.dto.CloudinaryResponseDto;
+import com.tfg.reservadeportivas.cloudinary.service.CloudinaryService;
 import com.tfg.reservadeportivas.enums.BookingState;
 import com.tfg.reservadeportivas.enums.StateFacility;
 import com.tfg.reservadeportivas.exception.exception.*;
@@ -23,14 +25,19 @@ import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.web.multipart.MultipartFile;
 
 
+import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 
 @Service
@@ -41,20 +48,22 @@ public class SportFacilityService {
     private final SportFacilityRepository sportFacilityRepository;
     private final BookingRepository bookingRepository;
     private final BlockTimeSlotRepository blockTimeSlotRepository;
+    private final CloudinaryService cloudinaryService;
 
     public SportFacilityService(UserRepository userRepository, GeocodingService geocodingService,
                                 SportFacilityRepository sportFacilityRepository, BookingRepository bookingRepository,
-                                BlockTimeSlotRepository blockTimeSlotRepository) {
+                                BlockTimeSlotRepository blockTimeSlotRepository, CloudinaryService cloudinaryService) {
         this.userRepository = userRepository;
         this.geocodingService = geocodingService;
         this.sportFacilityRepository = sportFacilityRepository;
         this.bookingRepository = bookingRepository;
         this.blockTimeSlotRepository = blockTimeSlotRepository;
+        this.cloudinaryService = cloudinaryService;
     }
 
 
     @Transactional
-    public void createSportFacility(Long id, SportfacilityRequestDto dto){
+    public void createSportFacility(Long id, SportfacilityRequestDto dto, List<MultipartFile> photos){
 
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
@@ -105,15 +114,27 @@ public class SportFacilityService {
 
         List<SportFacilityPhoto> sportFacilityPhotos = new ArrayList<>();
 
-        for(int i = 0; i< dto.getSportFacilityPhotos().size(); i++){
-            SportFacilityPhotoRequestDto sportPhoto = dto.getSportFacilityPhotos().get(i);
-            SportFacilityPhoto photo = new SportFacilityPhoto(
-                    sportPhoto.getUrl(),
-                    i,
-                    sportFacility
-            );
+        if(photos != null && !photos.isEmpty()) {
+            if (photos.size() > 7) {
+                throw new SportFacilityException("El número máximo de fotos son 7");
+            }
 
-            sportFacilityPhotos.add(photo);
+            for (int i = 0; i < photos.size(); i++){
+                try{
+                    CloudinaryResponseDto photoRespose = cloudinaryService.uploadImage(photos.get(i));
+
+                    SportFacilityPhoto photo = new SportFacilityPhoto(
+                            photoRespose.getUrl(),
+                            photoRespose.getPublicId(),
+                            i,
+                            sportFacility
+                    );
+
+                    sportFacilityPhotos.add(photo);
+                }catch (IOException ex) {
+                    throw new SportFacilityException("Error al subir la fotogrfías");
+                }
+            }
         }
 
         sportFacility.setSportFacilityPhotos(sportFacilityPhotos);
@@ -158,13 +179,19 @@ public class SportFacilityService {
     }
 
 
+
     @Transactional
-    public void updateFacility(Long userId, Long facilityId, UpdateFacilitySportRequestDto dto){
+    public void updateFacility(
+            Long userId,
+            Long facilityId,
+            UpdateFacilitySportRequestDto dto,
+            List<MultipartFile> photos) {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
 
         Owner owner = user.getOwner();
+
         SportFacility sportFacility = sportFacilityRepository.findById(facilityId)
                 .orElseThrow(() -> new SportFacilityException("Instalación no encontrada"));
 
@@ -176,48 +203,48 @@ public class SportFacilityService {
             throw new OwnerException("No tienes permiso para modificar esta instalación deportiva");
         }
 
-        if(dto.getName()!= null){
+        if (dto.getName() != null) {
             sportFacility.setName(dto.getName());
         }
 
-        if(dto.getDescription() != null){
+        if (dto.getDescription() != null) {
             sportFacility.setDescription(dto.getDescription());
         }
 
-        if(dto.getSportType() != null){
+        if (dto.getSportType() != null) {
             sportFacility.setSportType(dto.getSportType());
         }
 
-        if(dto.getAbility() != null){
+        if (dto.getAbility() != null) {
             sportFacility.setAbility(dto.getAbility());
         }
 
-        if(dto.getPricePerHour() != null){
+        if (dto.getPricePerHour() != null) {
             sportFacility.setPricePerHour(dto.getPricePerHour());
         }
 
-        if(dto.getAddress() != null){
+        if (dto.getAddress() != null) {
 
             AddressRequestDto addressDto = dto.getAddress();
             Address addressFacility = sportFacility.getAddress();
 
-            if(addressDto.getCity() != null){
+            if (addressDto.getCity() != null) {
                 addressFacility.setCity(addressDto.getCity());
             }
 
-            if(addressDto.getNumber() != null){
+            if (addressDto.getNumber() != null) {
                 addressFacility.setNumber(addressDto.getNumber());
             }
 
-            if(addressDto.getPostalCode() != null){
+            if (addressDto.getPostalCode() != null) {
                 addressFacility.setPostalCode(addressDto.getPostalCode());
             }
 
-            if(addressDto.getRoadType() != null){
+            if (addressDto.getRoadType() != null) {
                 addressFacility.setRoadType(addressDto.getRoadType());
             }
 
-            if(addressDto.getStreet() != null){
+            if (addressDto.getStreet() != null) {
                 addressFacility.setStreet(addressDto.getStreet());
             }
 
@@ -226,8 +253,8 @@ public class SportFacilityService {
                     addressFacility.getStreet(),
                     addressFacility.getNumber(),
                     addressFacility.getCity(),
-                    addressFacility.getPostalCode());
-
+                    addressFacility.getPostalCode()
+            );
 
             if (response == null || response.getLat() == null || response.getLon() == null) {
                 throw new IllegalStateException("No se han podido obtener las coordenadas de la dirección");
@@ -239,28 +266,65 @@ public class SportFacilityService {
             sportFacility.setAddress(addressFacility);
         }
 
+        if (photos != null && !photos.isEmpty()) {
 
-        if(dto.getSportFacilityPhotos() != null) {
-
-            List<SportFacilityPhoto> sportFacilityPhotos = sportFacility.getSportFacilityPhotos();
-            sportFacilityPhotos.clear();
-
-            for(int i = 0; i < dto.getSportFacilityPhotos().size(); i++){
-            SportFacilityPhotoRequestDto photo = dto.getSportFacilityPhotos().get(i);
-            SportFacilityPhoto photoToupdate = new SportFacilityPhoto(
-                    photo.getUrl(),
-                    i,
-                    sportFacility
-            );
-
-            sportFacilityPhotos.add(photoToupdate);
+            if (photos.size() > 7) {
+                throw new SportFacilityException("El número máximo de fotos son 7");
             }
 
-            sportFacility.setSportFacilityPhotos(sportFacilityPhotos);
+            List<SportFacilityPhoto> currentPhotos =
+                    sportFacility.getSportFacilityPhotos();
 
+            List<String> oldPublicIds = currentPhotos.stream()
+                    .map(SportFacilityPhoto::getIdCloudinary)
+                    .filter(Objects::nonNull)
+                    .toList();
+
+            List<SportFacilityPhoto> newPhotos = new ArrayList<>();
+
+            for (int i = 0; i < photos.size(); i++) {
+
+                try {
+                    CloudinaryResponseDto photoResponse =
+                            cloudinaryService.uploadImage(photos.get(i));
+
+                    SportFacilityPhoto photo = new SportFacilityPhoto(
+                            photoResponse.getUrl(),
+                            photoResponse.getPublicId(),
+                            i,
+                            sportFacility
+                    );
+
+                    newPhotos.add(photo);
+
+                } catch (IOException ex) {
+                    throw new SportFacilityException(
+                            "Error al subir las fotografías");
+                }
+            }
+
+            currentPhotos.clear();
+            currentPhotos.addAll(newPhotos);
+
+            TransactionSynchronizationManager.registerSynchronization(
+                    new TransactionSynchronization() {
+                        @Override
+                        public void afterCommit() {
+
+                            for (String publicId : oldPublicIds) {
+                                try {
+                                    cloudinaryService.deleteImage(publicId);
+
+                                } catch (IOException ex) {
+                                    throw new SportFacilityException("Error al eliminar las fotografias");
+                                }
+                            }
+                        }
+                    }
+            );
         }
-
     }
+
 
     @Transactional
     public void updateAvailability(Long userId, Long facilityId, UpdateSlotTimeDto dto) {
