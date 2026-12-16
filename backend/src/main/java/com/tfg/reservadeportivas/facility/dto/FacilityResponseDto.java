@@ -13,6 +13,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FacilityResponseDto {
+
+    private Long id;
+
     private String name;
 
     private String description;
@@ -23,9 +26,17 @@ public class FacilityResponseDto {
 
     private BigDecimal pricePerHour;
 
+    private Double averageAssessment;
+
+    private int numAssesment;
+
     private int minDuration;
 
     private String city;
+
+    private Double latitude;
+
+    private Double longitude;
 
     private List<AssessmentResponseDto> assessments;
 
@@ -35,9 +46,10 @@ public class FacilityResponseDto {
 
 
 
-    public FacilityResponseDto(String name, String description, String sportType, int ability,
+    public FacilityResponseDto(Long id, String name, String description, String sportType, Double averageAssessment, int numAssesment, int ability,
                                BigDecimal pricePerHour, int minDuration, String city, List<AssessmentResponseDto> assessments,
-                               List<SportFacilityPhotoResponseDto> sportFacilityPhotos, List<TimeSlotResponseDto> timeSlot) {
+                               List<SportFacilityPhotoResponseDto> sportFacilityPhotos, List<TimeSlotResponseDto> timeSlot,
+                               Double latitude, Double longitude) {
         this.name = name;
         this.description = description;
         this.sportType = sportType;
@@ -48,6 +60,11 @@ public class FacilityResponseDto {
         this.assessments = assessments;
         this.sportFacilityPhotos = sportFacilityPhotos;
         this.timeSlots = timeSlot;
+        this.id = id;
+        this.averageAssessment = averageAssessment;
+        this.numAssesment = numAssesment;
+        this.latitude = latitude;
+        this.longitude = longitude;
     }
 
     public FacilityResponseDto() {
@@ -125,5 +142,51 @@ public class FacilityResponseDto {
         this.sportFacilityPhotos = sportFacilityPhotos;
     }
 
+    public Long getId() {
+        return id;
+    }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Double getAverageAssessment() {
+        return averageAssessment;
+    }
+
+    public void setAverageAssessment(Double averageAssessment) {
+        this.averageAssessment = averageAssessment;
+    }
+
+    public int getNumAssesment() {
+        return numAssesment;
+    }
+
+    public void setNumAssesment(int numAssesment) {
+        this.numAssesment = numAssesment;
+    }
+
+    public List<TimeSlotResponseDto> getTimeSlots() {
+        return timeSlots;
+    }
+
+    public void setTimeSlots(List<TimeSlotResponseDto> timeSlots) {
+        this.timeSlots = timeSlots;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
 }

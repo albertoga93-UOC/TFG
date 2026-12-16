@@ -108,13 +108,33 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public List<NotificationResponseDto> getNotification(String email, NotificationContext context) {
+    public List<NotificationResponseDto> getNotification(String email) {
 
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+                .orElseThrow(() ->
+                        new UserNotfoundException("Usuario no encontrado"));
+
+        List<NotificationContext> contexts;
+
+        if (user.getRol() == Rol.CUSTOMER) {
+            contexts = List.of(NotificationContext.CUSTOMER);
+
+        } else if (user.getRol() == Rol.BOTH) {
+            contexts = List.of(
+                    NotificationContext.CUSTOMER,
+                    NotificationContext.OWNER
+            );
+
+        } else {
+            throw new AccessDeniedException(
+                    "No tienes permiso para consultar estas notificaciones"
+            );
+        }
 
         List<Notification> notifications =
-                notificationRepository.findByUserAndNotificationContext(user, context);
+                notificationRepository.findByUserAndNotificationContextInAndReadFalse(
+                        user, contexts
+                );
 
         return notifications.stream()
                 .map(notificationMapper::notificationToDto)
@@ -132,6 +152,9 @@ public class UserService {
                 .orElseThrow(() -> new NotificationException("Notificación no encontrada"));
 
         notification.setRead(true);
+
+        notificationRepository.flush();
+
     }
 
     @Transactional
@@ -170,6 +193,10 @@ public class UserService {
             throw new AccessDeniedException("No tienes permiso para cancelar esta reserva");
         }
 
+        if (!booking.getStartBooking().isAfter(LocalDateTime.now())) {
+            throw new BookingException("No puedes cancelar una reserva que ya ha empezado");
+        }
+
         booking.setState(BookingState.CANCELED);
         booking.setCanceledBy(CanceledBy.CUSTOMER);
         booking.setCanceledDate(LocalDateTime.now());
@@ -177,7 +204,7 @@ public class UserService {
         BookingCanceledEvent event = new BookingCanceledEvent(
                 bookingId,
                 booking.getUser().getId(),
-                booking.getSportFacility().getOwner().getId(),
+                booking.getSportFacility().getOwner().getUser().getId(),
                 booking.getSportFacility().getName(),
                 booking.getStartBooking(),
                 booking.getEndBooking(),

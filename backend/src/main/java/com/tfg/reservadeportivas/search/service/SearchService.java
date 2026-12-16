@@ -1,5 +1,6 @@
 package com.tfg.reservadeportivas.search.service;
 
+import com.tfg.reservadeportivas.assessment.assessmentprojection.AssessmentsProjection;
 import com.tfg.reservadeportivas.assessment.dto.AssessmentResponseDto;
 import com.tfg.reservadeportivas.assessment.entity.Assessment;
 import com.tfg.reservadeportivas.assessment.mapper.AssessmentMapper;
@@ -22,6 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class SearchService {
@@ -61,20 +64,78 @@ public class SearchService {
             facilities = sportFacilityRepository.findBySportType(sportType, pageable);
 
         } else {
-            facilities = sportFacilityRepository.findAllByCityAndSportType(city, sportType.name(), pageable);
+            facilities = sportFacilityRepository.findAllByCityAndSportType(
+                    city, sportType.name(), pageable);
         }
 
-        return facilities.map(facilityMapper::facilityToFacilitesDto);
+
+        List<Long> facilityIds = facilities.getContent()
+                .stream()
+                .map(SportFacility::getId)
+                .toList();
+
+
+        List<AssessmentsProjection> stats = facilityIds.isEmpty()
+                ? List.of()
+                : assessmentRepository.findStatsByFacilityIds(facilityIds);
+
+
+        Map<Long, AssessmentsProjection> statsMap = stats.stream()
+                .collect(Collectors.toMap(
+                        AssessmentsProjection::getFacilityId,
+                        stat -> stat
+                ));
+
+
+        Page<FacilitiesResponseDto> result = facilities.map(facility -> {
+
+            AssessmentsProjection stat = statsMap.get(facility.getId());
+
+            Double averageAssessment = stat != null
+                    ? stat.getAverageAssessment()
+                    : null;
+
+            Long numAssessment = stat != null
+                    ? stat.getNumAssessment()
+                    : 0L;
+
+            return facilityMapper.facilityToFacilitesDto(
+                    facility,
+                    averageAssessment,
+                    numAssessment
+            );
+        });
+
+        return result;
     }
 
     @Transactional(readOnly = true)
-    public FacilityResponseDto getFacility(Long id){
-        SportFacility sportFacility = sportFacilityRepository.findById(id).orElseThrow(() ->
-                new UserNotfoundException("Instalación no disponible"));
+    public FacilityResponseDto getFacility(Long id) {
 
-        Page<Assessment> assessments = assessmentRepository.findBySportFacility_IdOrderByDateDesc(id, PageRequest.of(0, 5));
+        SportFacility sportFacility = sportFacilityRepository.findById(id)
+                .orElseThrow(() ->
+                        new UserNotfoundException("Instalación no disponible"));
 
-        return facilityMapper.facilityToFacilityDto(sportFacility, assessments.getContent());
+        Page<Assessment> assessments =
+                assessmentRepository.findBySportFacility_IdOrderByDateDesc(
+                        id, PageRequest.of(0, 5));
+
+        AssessmentsProjection stats =
+                assessmentRepository.findStatsByFacilityId(id).orElse(null);
+
+        Double averageAssessment = stats != null
+                ? stats.getAverageAssessment()
+                : null;
+
+        Long numAssessment = stats != null
+                ? stats.getNumAssessment()
+                : 0L;
+
+        return facilityMapper.facilityToFacilityDto(
+                sportFacility,
+                assessments.getContent(),
+                averageAssessment,
+                numAssessment);
     }
 
     @Transactional(readOnly = true)
@@ -82,6 +143,7 @@ public class SearchService {
         return availabilityService.getAvailability(id, date);
     }
 
+    @Transactional(readOnly = true)
     public Page<AssessmentResponseDto> getAssessment(Long id, Pageable pageable){
         Page<Assessment> assessments =assessmentRepository.findBySportFacility_IdOrderByDateDesc(id, pageable);
 

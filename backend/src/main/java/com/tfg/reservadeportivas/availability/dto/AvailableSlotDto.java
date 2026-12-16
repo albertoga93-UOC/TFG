@@ -4,23 +4,23 @@ import java.time.LocalTime;
 
 public class AvailableSlotDto {
 
-    private LocalTime startHour;
+    private LocalTime starHour;
     private LocalTime endHour;
 
-    public AvailableSlotDto(LocalTime startHour, LocalTime endHour) {
-        this.startHour = startHour;
+    public AvailableSlotDto(LocalTime starHour, LocalTime endHour) {
+        this.starHour = starHour;
         this.endHour = endHour;
     }
 
     public AvailableSlotDto() {
     }
 
-    public LocalTime getStartHour() {
-        return startHour;
+    public LocalTime getStarHour() {
+        return starHour;
     }
 
-    public void setStartHour(LocalTime startHour) {
-        this.startHour = startHour;
+    public void setStarHour(LocalTime starHour) {
+        this.starHour = starHour;
     }
 
     public LocalTime getEndHour() {

@@ -1,0 +1,152 @@
+.availability-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.availability-info-container {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    column-gap: 80px;
+    margin-top: 20px;
+}
+
+.availability-hours{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:30px;
+}
+
+.availability-calendar-container{
+    display: flex;
+    flex-direction: row;
+    padding: 24px;
+}
+
+.availability-calendar {
+    width: 100%;
+    max-width: 360px;
+}
+
+/* Calendario */
+.availability-calendar {
+    --rdp-accent-color: #173D55;
+    --rdp-accent-background-color: #173D55;
+    --rdp-day_button-border-radius: 8px;
+    --rdp-day_button-width: 42px;
+    --rdp-day_button-height: 42px;
+    --rdp-selected-border: 2px solid #173D55;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #e2e8ec;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(23, 61, 85, 0.10);
+}
+
+/* Números de los días */
+.availability-calendar .rdp-day_button {
+    font-size: 14px;
+    font-weight: 500;
+    color: #33434d;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+.availability-calendar .rdp-day_button:hover:not(:disabled) {
+    background-color: #e8f1f5;
+    color: #173D55;
+}
+
+/* Día seleccionado */
+.availability-calendar .rdp-selected .rdp-day_button {
+    background-color: #173D55;
+    color: white;
+    font-weight: 700;
+}
+
+/* Días de la semana */
+.availability-calendar .rdp-weekday {
+    color: #82909a;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Días de otros meses */
+.availability-calendar .rdp-outside .rdp-day_button {
+    color: #c4cbd0;
+}
+
+.availability-hour-button {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 15px 20px 15px;
+    border-radius: 10px;
+    border: none;
+}
+
+.availability-hour-button:hover{
+    background-color: #2C95B7;
+}
+
+.availability-hour-button.selected{
+    background-color: var(--color-primary);
+}
+
+.go-booking-button{
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    background-color: var(--color-primary);
+    border: none;
+    margin-top: 30px;
+}
+
+.go-booking-button:hover{
+    background-color: var(--color-secondary);
+}
+
+@media (max-width: 850px) {
+    .availability-info-container {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 30px;
+    }
+
+    .availability-hours {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .availability-calendar-container {
+        padding: 12px;
+    }
+
+    .availability-calendar {
+        max-width: 100%;
+        padding: 12px;
+    }
+
+    .availability-hours {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .availability-hour-button {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .go-booking-button {
+        width: 100%;
+    }
+}
+
+

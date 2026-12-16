@@ -2,6 +2,8 @@ package com.tfg.reservadeportivas.auth.service;
 
 import com.tfg.reservadeportivas.user.entity.User;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -24,9 +26,6 @@ public class JwtService {
 
     private SecretKey getSingningKey(){
         byte[] keyBytes = Decoders.BASE64URL.decode(SECRET_KEY);
-
-        System.out.println("Longitud de SECRET_KEY: " + SECRET_KEY.length());
-        System.out.println("Bytes decodificados: " + keyBytes.length);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
@@ -60,13 +59,25 @@ public class JwtService {
         return getClaims(token).getId();
     }
 
-    public boolean isExpiredToken(String token){
-        return getClaims(token).getExpiration().before(new Date());
+    public boolean isExpiredToken(String token) {
+        try {
+            return getClaims(token).getExpiration().before(new Date());
+        } catch (ExpiredJwtException e) {
+            return true;
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
+        }
     }
 
-    public boolean isValidToken(String token, UserDetails user){
-        final String email = getEmail(token);
-        return email.equals(user.getUsername()) && !isExpiredToken(token);
+    public boolean isValidToken(String token, UserDetails user) {
+        try {
+            Claims claims = getClaims(token);
+
+            return claims.getSubject().equals(user.getUsername());
+
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
+        }
     }
 
 

@@ -27,14 +27,14 @@ public class UserController {
 
 
     @GetMapping("/me")
-    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH', 'ADMIN')")
     public ResponseEntity<UserResponseDto> getUser(@AuthenticationPrincipal User user){
 
         return ResponseEntity.status(HttpStatus.OK).body(userService.getUser(user.getEmail()));
     }
 
     @PatchMapping("/me")
-    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH', 'ADMIN')")
     public ResponseEntity<Void> updateUser(@AuthenticationPrincipal User user, @Valid @RequestBody UserUpdateRequestDto dto){
         userService.updateUser(user.getEmail(), dto);
         return ResponseEntity.status(HttpStatus.OK).build();
@@ -42,7 +42,7 @@ public class UserController {
 
 
     @PatchMapping("/me/password")
-    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH', 'ADMIN')")
     public ResponseEntity<Void> updatePassword (@AuthenticationPrincipal User user, @Valid @RequestBody UpdatePasswordRequestDto dto){
         userService.updatePassword(user.getEmail(), dto);
         return ResponseEntity.status(HttpStatus.OK).build();
@@ -50,8 +50,8 @@ public class UserController {
 
     @GetMapping("/notification")
     @PreAuthorize("hasAnyRole('CUSTOMER','BOTH')")
-    public ResponseEntity<List<NotificationResponseDto>> getNotification(@AuthenticationPrincipal User user, @RequestParam NotificationContext context){
-        return ResponseEntity.status(HttpStatus.OK).body(userService.getNotification(user.getEmail(), context));
+    public ResponseEntity<List<NotificationResponseDto>> getNotification(@AuthenticationPrincipal User user){
+        return ResponseEntity.status(HttpStatus.OK).body(userService.getNotification(user.getEmail()));
     }
 
     @PatchMapping("/{id}")
@@ -62,7 +62,7 @@ public class UserController {
     }
 
     @PatchMapping("/delete")
-    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH')")
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'BOTH', 'ADMIN')")
     public ResponseEntity<Void> delete(@AuthenticationPrincipal User user){
         userService.delete(user);
         return ResponseEntity.status(HttpStatus.OK).build();

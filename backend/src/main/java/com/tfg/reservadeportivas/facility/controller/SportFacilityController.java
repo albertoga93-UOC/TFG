@@ -31,8 +31,7 @@ public class SportFacilityController {
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @PostMapping
-    public ResponseEntity<Void> createSportFacility(@AuthenticationPrincipal User user,
-                                                    @Valid @RequestPart("data") SportfacilityRequestDto dto,
+    public ResponseEntity<Void> createSportFacility(@AuthenticationPrincipal User user, @Valid @RequestPart("data") SportfacilityRequestDto dto,
                                                     @RequestPart(value = "photo", required = false) List<MultipartFile> photos){
         sportFacilityService.createSportFacility(user.getId(), dto, photos);
         return ResponseEntity.status(HttpStatus.CREATED).build();
@@ -40,8 +39,7 @@ public class SportFacilityController {
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @PatchMapping("/{id}")
-    public ResponseEntity<Void> updateFacility(@AuthenticationPrincipal User user, @PathVariable Long id,
-                                               @Valid @RequestPart("data") UpdateFacilitySportRequestDto dto,
+    public ResponseEntity<Void> updateFacility(@AuthenticationPrincipal User user, @PathVariable Long id, @Valid @RequestPart("data") UpdateFacilitySportRequestDto dto,
                                                @RequestPart(value = "photo", required = false)List<MultipartFile> photos){
         sportFacilityService.updateFacility(user.getId(), id, dto, photos);
         return ResponseEntity.status(HttpStatus.OK).build();
@@ -49,21 +47,24 @@ public class SportFacilityController {
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @PatchMapping("/{id}/availability")
-    public ResponseEntity<Void> updateAvailability(@AuthenticationPrincipal User user, @PathVariable Long id, @Valid @RequestBody UpdateSlotTimeDto dto){
+    public ResponseEntity<Void> updateAvailability(@AuthenticationPrincipal User user, @PathVariable Long id,
+                                                   @Valid @RequestBody UpdateSlotTimeDto dto){
         sportFacilityService.updateAvailability(user.getId(), id, dto);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @PostMapping("/{id}/block-slot")
-    public ResponseEntity<Void> createBlockSlot(@AuthenticationPrincipal User user, @PathVariable Long id, @Valid @RequestBody BlocktimeSlotRequestDto dto){
+    public ResponseEntity<Void> createBlockSlot(@AuthenticationPrincipal User user, @PathVariable Long id,
+                                                @Valid @RequestBody BlocktimeSlotRequestDto dto){
         sportFacilityService.createBlockSlot(user.getId(), id, dto);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @DeleteMapping("/{id}/block-slots/{blockId}")
-    public ResponseEntity<Void> deleteBlockSlot(@AuthenticationPrincipal User user, @PathVariable Long id, @PathVariable Long blockId ){
+    public ResponseEntity<Void> deleteBlockSlot(@AuthenticationPrincipal User user, @PathVariable Long id,
+                                                @PathVariable Long blockId ){
         sportFacilityService.deleteBlockSlot(user.getId(), id, blockId);
         return ResponseEntity.status(HttpStatus.OK).build();
 
@@ -71,7 +72,8 @@ public class SportFacilityController {
 
     @PreAuthorize("hasAnyRole('BOTH')")
     @PatchMapping("/{id}/status")
-    public ResponseEntity<Void> updateStatus(@AuthenticationPrincipal User user, @PathVariable Long id, @Valid @RequestBody UpdateFacilityStatusDto dto){
+    public ResponseEntity<Void> updateStatus(@AuthenticationPrincipal User user, @PathVariable Long id,
+                                             @Valid @RequestBody UpdateFacilityStatusDto dto){
         sportFacilityService.updateStatus(user.getId(), id, dto);
         return ResponseEntity.status(HttpStatus.OK).build();
     }

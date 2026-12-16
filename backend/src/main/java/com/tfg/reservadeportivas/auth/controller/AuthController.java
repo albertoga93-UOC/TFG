@@ -18,6 +18,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import javax.security.auth.login.LoginException;
+
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -44,6 +46,7 @@ public class AuthController {
         User user = (User) authentication.getPrincipal();
 
         String token = jwtService.generateToken(user);
+
 
         LoginResponseDto response = new LoginResponseDto(
                 token, user.getName(), user.getRol().name()

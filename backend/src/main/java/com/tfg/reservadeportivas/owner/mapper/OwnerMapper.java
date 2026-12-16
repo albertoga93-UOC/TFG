@@ -13,10 +13,12 @@ public class OwnerMapper {
 
     public OwnerResponseDto ownerToDto(Owner owner){
         return new OwnerResponseDto(
-                owner.getOwnerType().name(),
+                owner.getOwnerType().getDescription(),
                 owner.getNifOrCif(),
                 owner.getBusinessName(),
-                owner.getPhone()
+                owner.getPhone(),
+                owner.getEmail(),
+                owner.getNameIban()
         );
     }
 

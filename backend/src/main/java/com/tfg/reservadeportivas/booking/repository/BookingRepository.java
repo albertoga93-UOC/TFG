@@ -25,4 +25,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             BookingState state,
             LocalDateTime date
     );
+
+    List<Booking> findByStateAndCreationDateBefore(
+            BookingState state,
+            LocalDateTime date
+    );
 }

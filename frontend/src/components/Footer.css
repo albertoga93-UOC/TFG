@@ -1,0 +1,102 @@
+
+.footer {
+    background-color: #173D55;
+    color: #ffffff;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 55px 45px;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+}
+
+/* MARCA */
+
+.footer-brand h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0 0 15px;
+    letter-spacing: -1px;
+}
+
+.footer-brand p {
+    max-width: 340px;
+    color: #c5d3dc;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ENLACES */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.footer-links h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 7px;
+    color: #ffffff;
+}
+
+.footer-links a {
+    color: #c5d3dc;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #65c3df;
+}
+
+/* PARTE INFERIOR */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 20px 30px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #aebfc9;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        padding: 40px 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 25px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+}

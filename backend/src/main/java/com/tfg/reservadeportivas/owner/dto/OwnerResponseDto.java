@@ -1,6 +1,5 @@
 package com.tfg.reservadeportivas.owner.dto;
 
-import com.tfg.reservadeportivas.enums.OwneType;
 
 public class OwnerResponseDto {
 
@@ -12,11 +11,17 @@ public class OwnerResponseDto {
 
     private String phone;
 
-    public OwnerResponseDto(String ownerType, String nifOrCif, String businessName, String phone) {
+    private String email;
+
+    private String name;
+
+    public OwnerResponseDto(String ownerType, String nifOrCif, String businessName, String phone, String email, String name) {
         this.ownerType = ownerType;
         this.nifOrCif = nifOrCif;
         this.businessName = businessName;
         this.phone = phone;
+        this.email = email;
+        this.name = name;
     }
 
     public OwnerResponseDto() {
@@ -52,5 +57,13 @@ public class OwnerResponseDto {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getName() {
+        return name;
     }
 }

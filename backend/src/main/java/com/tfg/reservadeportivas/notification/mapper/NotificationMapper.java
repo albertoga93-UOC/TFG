@@ -7,12 +7,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class NotificationMapper {
 
-    public NotificationResponseDto notificationToDto(Notification notification){
+    public NotificationResponseDto notificationToDto(Notification notification) {
         return new NotificationResponseDto(
+                notification.getId(),
                 notification.getType().name(),
                 notification.getMessage(),
-                notification.getNotificationContext().getDescription(),
-                notification.isRead()
+                notification.getNotificationContext().name(),
+                notification.isRead(),
+                notification.getCreationDate(),
+                notification.getBookingId()
         );
     }
 }

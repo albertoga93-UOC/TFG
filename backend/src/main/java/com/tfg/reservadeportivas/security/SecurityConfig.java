@@ -1,3 +1,4 @@
+
 package com.tfg.reservadeportivas.security;
 
 import com.tfg.reservadeportivas.auth.service.JwtAuthFilter;
@@ -28,7 +29,10 @@ public class SecurityConfig {
     private List<String> allowedOrigins;
 
     @Bean
-    public SecurityFilterChain securityFilterChain (HttpSecurity http, JwtAuthFilter jwtAuthFilter) throws Exception{
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            JwtAuthFilter jwtAuthFilter
+    ) throws Exception {
 
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
@@ -37,48 +41,46 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/search/**").permitAll()
-                        /*
-
-                        Esto como ejemplo, una vez tenga los endPoitns definidos aqui podre decirle como en el ejemplo de
-                        abajo cual necesitan permisos y cuales no!
-
-
-                        .requestMatchers(HttpMethod.GET, "/reservas/publico/{codigoPublico}").permitAll()
-                        .requestMatchers(HttpMethod.PATCH, "/reservas/publico/{codigoPublico}/regocer").
-                        hasAnyRole("DUEÑO", "EMPLEADO")
-                        .anyRequest().authenticated()
-                         */
+                        .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 )
+
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+
+                .addFilterBefore(
+                        jwtAuthFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
 
         return http.build();
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception{
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration config
+    ) throws Exception {
         return config.getAuthenticationManager();
     }
 
     @Bean
-    public CorsConfigurationSource corsConfigurationSource(){
+    public CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration configuration = new CorsConfiguration();
+
         configuration.setAllowedOrigins(allowedOrigins);
-        configuration.setAllowedMethods(List.of("GET", "POST", "PATCH", "DELETE", "PUT", "OPTIONS"));
+        configuration.setAllowedMethods(
+                List.of("GET", "POST", "PATCH", "DELETE", "PUT", "OPTIONS")
+        );
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
         source.registerCorsConfiguration("/**", configuration);
+
         return source;
-
     }
-
 }
-
-
-
-

@@ -17,6 +17,9 @@ public class Notification {
     @Column(name = "id")
     private Long id;
 
+    @Column(name = "booking_id")
+    private Long bookingId;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
     private NotificationType type;
@@ -37,13 +40,15 @@ public class Notification {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    public Notification(NotificationType type, String message, boolean read, User user, NotificationContext notificationContext) {
+    public Notification(NotificationType type, String message, boolean read, User user, NotificationContext notificationContext,
+                        Long bookingId) {
 
         this.type = type;
         this.message = message;
         this.read = read;
         this.user = user;
         this.notificationContext = notificationContext;
+        this.bookingId = bookingId;
     }
 
     public Notification() {
@@ -111,6 +116,14 @@ public class Notification {
 
     public void setNotificationContext(NotificationContext notificationContext) {
         this.notificationContext = notificationContext;
+    }
+
+    public Long getBookingId() {
+        return bookingId;
+    }
+
+    public void setBookingId(Long bookingId) {
+        this.bookingId = bookingId;
     }
 
     @PrePersist

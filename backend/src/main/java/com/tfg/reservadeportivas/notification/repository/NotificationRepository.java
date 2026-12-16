@@ -10,9 +10,9 @@ import java.util.Optional;
 
 public interface NotificationRepository extends JpaRepository<Notification, Long> {
 
-    List<Notification> findByUserAndNotificationContext(
+    List<Notification> findByUserAndNotificationContextInAndReadFalse(
             User user,
-            NotificationContext notificationContext
+            List<NotificationContext> contexts
     );
 
     Optional<Notification> findByUserAndId(User user, Long id);

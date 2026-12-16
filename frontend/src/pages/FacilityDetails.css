@@ -1,0 +1,352 @@
+
+.facility-detail {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.facility-detail main {
+    flex: 1;
+}
+
+.facility-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1200px;
+    width: calc(100% - 48px);
+    margin: 32px auto;
+}
+
+.facility-detail-content h1 {
+    color: var(--color-primary);
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.facility-photos {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    height: 380px;
+    overflow: hidden;
+}
+
+.facility-photos img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.facility-photos img:hover {
+    filter: brightness(0.85);
+}
+
+.secondary-photo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+}
+
+.facility-photos.single-photo {
+    grid-template-columns: 1fr;
+    justify-items: center;
+}
+
+.facility-photos.single-photo .principal-photo {
+    width: 60%;
+}
+
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-viewer img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.photo-viewer button {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.description {
+    margin-bottom: 20px;
+}
+
+.description h2,
+.facility-hour h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 0 0 10px;
+}
+
+.description p {
+    color: #667580;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.facility-info-map {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.facility-info-hour {
+    display: flex;
+    flex: 2;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.facility-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    flex: 1;
+}
+
+.facility-map {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 0;
+}
+
+.facility-leaflet {
+    height: 280px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.map-directions {
+    display: inline-block;
+    width: fit-content;
+    color: var(--color-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.map-directions:hover {
+    text-decoration: underline;
+}
+
+
+.facility-location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #667580;
+}
+
+.facility-location span {
+    font-size: 15px;
+}
+
+/* VALORACIÓN */
+
+.facility-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+}
+
+.rating-star {
+    color: #f5b800;
+    font-size: 21px;
+    line-height: 1;
+}
+
+.rating-value {
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.facility-rating span:last-child {
+    color: #777;
+    font-size: 13px;
+}
+
+
+.facility-price p {
+    color: var(--color-secondary);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.facility-price span {
+    margin-left: 6px;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+
+.facility-hour {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+}
+
+.time-slot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.time-slot > span {
+    color: #333;
+    font-weight: 600;
+}
+
+.time-slot-hours {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    color: #667580;
+    font-size: 13px;
+}
+
+.booking-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    background-color: var(--color-primary);
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+.booking-button:hover {
+    background-color: var(--color-secondary);
+}
+
+.star-name{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-secondary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.star-name p:not(.user-avatar) {
+    color: #F5B800;
+    margin: 0;
+    font-size: 25px;
+}
+
+@media (max-width: 850px) {
+    .facility-photos {
+        height: 300px;
+    }
+
+    .facility-info-map {
+        flex-direction: column;
+    }
+
+    .facility-info-hour {
+        gap: 30px;
+    }
+
+    .facility-map {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+    .facility-detail-content {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+        gap: 20px;
+    }
+
+    .facility-detail-content h1 {
+        font-size: 23px;
+    }
+
+    .facility-photos {
+        height: 260px;
+        grid-template-columns: 1fr;
+    }
+
+    .secondary-photo {
+        display: none;
+    }
+
+    .facility-info-hour {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .facility-info,
+    .facility-hour {
+        width: 100%;
+    }
+
+    .time-slot {
+        gap: 10px;
+    }
+
+    .time-slot-hours {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+}

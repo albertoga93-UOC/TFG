@@ -19,14 +19,15 @@ public class NotificationService {
 
     @Transactional
     public void createNotification(User user, NotificationType type,
-                                   String message, NotificationContext context) {
+                                   String message, NotificationContext context, Long bookingId) {
 
         Notification notification = new Notification(
                 type,
                 message,
                 false,
                 user,
-                context
+                context,
+                bookingId
         );
 
         notificationRepository.save(notification);

@@ -9,7 +9,7 @@ public class AddressRequestDto {
     @NotBlank(message = "La calle es obligatoria")
     private String street;
 
-    @NotBlank(message = "El número es obligatorio, en caso de no posser número introduzca s/n")
+    @NotBlank(message = "El número es obligatorio, en caso de no posseer número introduzca s/n")
     private String number;
 
     @NotNull(message = "El tipo de vía es obligatorio")

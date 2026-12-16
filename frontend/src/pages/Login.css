@@ -1,0 +1,147 @@
+
+.login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+            120deg,
+            var(--color-primary),
+            var(--color-secondary)
+    );
+}
+
+.data-login {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 530px;
+    padding: 40px;
+
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+
+    box-sizing: border-box;
+}
+
+.login-brand {
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.login-heading {
+    text-align: center;
+}
+
+.login-heading h1 {
+    margin: 0 0 10px;
+    color: var(--color-primary);
+    font-size: 27px;
+}
+
+.login-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.login-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-field label {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d5dce1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-field input:focus {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(36, 122, 150, 0.12);
+}
+
+.login-forgot {
+    text-align: right;
+    margin-top: -12px;
+}
+
+.login-forgot a,
+.login-register a {
+    color: var(--color-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-forgot a:hover,
+.login-register a:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-button:hover {
+    background: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+.login-register {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+.login-error {
+    color: #C62828;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+    .data-login {
+        padding: 30px 22px;
+    }
+
+    .login-heading h1 {
+        font-size: 23px;
+    }
+}

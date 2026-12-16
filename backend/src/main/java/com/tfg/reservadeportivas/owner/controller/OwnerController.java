@@ -40,11 +40,9 @@ public class OwnerController {
 
     @PreAuthorize("hasRole('BOTH')")
     @PatchMapping("/{bookingId}")
-    public ResponseEntity<Void> cancelbookink (@AuthenticationPrincipal User user, @PathVariable Long bookingId,
+    public ResponseEntity<Void> cancelBooking (@AuthenticationPrincipal User user, @PathVariable Long bookingId,
                                                @RequestBody CanceledBookingRequestDto dto){
         ownerService.cancelBooking(user.getOwner().getId(), bookingId, dto);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
-
-
 }

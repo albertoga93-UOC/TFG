@@ -1,7 +1,5 @@
 package com.tfg.reservadeportivas.facility.dto;
 
-import com.tfg.reservadeportivas.facility.entity.SportFacilityPhoto;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +11,13 @@ public class FacilitiesResponseDto {
 
     private String name;
 
-    private String description;
-
     private String sportType;
 
     private int ability;
+
+    private Double averageAssessment;
+
+    private int numAssesment;
 
     private BigDecimal pricePerHour;
 
@@ -30,17 +30,18 @@ public class FacilitiesResponseDto {
     public FacilitiesResponseDto() {
     }
 
-    public FacilitiesResponseDto(Long id, String name, String description, String sportType, int ability,
-                                 BigDecimal pricePerHour, int minDuration, String city, List<SportFacilityPhotoResponseDto> sportFacilityPhotos) {
+    public FacilitiesResponseDto(Long id, String name, String sportType, int ability, Double averageAssessment, int numAssesment,
+    BigDecimal pricePerHour, int minDuration, String city, List<SportFacilityPhotoResponseDto> sportFacilityPhotos) {
         this.id = id;
         this.name = name;
-        this.description = description;
         this.sportType = sportType;
         this.ability = ability;
         this.pricePerHour = pricePerHour;
         this.minDuration = minDuration;
         this.city = city;
         this.sportFacilityPhotos = sportFacilityPhotos;
+        this.averageAssessment = averageAssessment;
+        this.numAssesment = numAssesment;
     }
 
     public Long getId() {
@@ -57,14 +58,6 @@ public class FacilitiesResponseDto {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
     }
 
     public String getSportType() {
@@ -113,5 +106,21 @@ public class FacilitiesResponseDto {
 
     public void setSportFacilityPhotos(List<SportFacilityPhotoResponseDto> sportFacilityPhotos) {
         this.sportFacilityPhotos = sportFacilityPhotos;
+    }
+
+    public Double getAverageAssessment() {
+        return averageAssessment;
+    }
+
+    public void setAverageAssessment(Double averageAssessment) {
+        this.averageAssessment = averageAssessment;
+    }
+
+    public int getNumAssesment() {
+        return numAssesment;
+    }
+
+    public void setNumAssesment(int numAssesment) {
+        this.numAssesment = numAssesment;
     }
 }

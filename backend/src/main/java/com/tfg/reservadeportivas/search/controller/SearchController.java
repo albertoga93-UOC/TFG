@@ -33,7 +33,7 @@ public class SearchController {
     public ResponseEntity<Page<FacilitiesResponseDto>> getFacilities(
             @RequestParam(required = false) String city,
             @RequestParam(required = false) SportType sportType,
-            @PageableDefault(size = 10) Pageable pageable) {
+            @PageableDefault(size = 12) Pageable pageable) {
 
         return ResponseEntity.ok(searchServicece.getFacilities(city, sportType, pageable));
     }
@@ -50,12 +50,11 @@ public class SearchController {
 
     @GetMapping("/{id}/assessments")
     public ResponseEntity<Page<AssessmentResponseDto>> getAssessment(
-            @PathVariable Long id, @PageableDefault(size = 10)
+            @PathVariable Long id, @PageableDefault(size = 5)
             Pageable pageable){
 
         return ResponseEntity.status(HttpStatus.OK).body(searchServicece.getAssessment(id, pageable));
 
     }
-
 
 }

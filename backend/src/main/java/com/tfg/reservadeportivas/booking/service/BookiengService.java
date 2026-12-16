@@ -5,6 +5,7 @@ import com.tfg.reservadeportivas.booking.dto.BookingRequestDto;
 import com.tfg.reservadeportivas.booking.entity.Booking;
 import com.tfg.reservadeportivas.booking.repository.BookingRepository;
 import com.tfg.reservadeportivas.enums.BookingState;
+import com.tfg.reservadeportivas.enums.CanceledBy;
 import com.tfg.reservadeportivas.enums.Rol;
 import com.tfg.reservadeportivas.enums.StateFacility;
 import com.tfg.reservadeportivas.exception.exception.BookingException;
@@ -15,7 +16,9 @@ import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import com.tfg.reservadeportivas.facility.repository.SportFacilityRepository;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -114,5 +117,26 @@ public class BookiengService {
             booking.setState(BookingState.COMPLETED);
         }
     }
+
+    @Transactional
+    @Scheduled(cron = "0 */10 * * * *")
+    public void cancelExpiredBookings() {
+
+        LocalDateTime limit = LocalDateTime.now().minusMinutes(15);
+
+        List<Booking> bookings =
+                bookingRepository.findByStateAndCreationDateBefore(
+                        BookingState.PENDING,
+                        limit
+                );
+
+        for (Booking booking : bookings) {
+            booking.setState(BookingState.CANCELED);
+            booking.setCanceledDate(LocalDateTime.now());
+            booking.setCanceledBy(CanceledBy.SYSTEM);
+        }
+    }
+
+
 }
 

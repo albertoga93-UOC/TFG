@@ -1,54 +1,51 @@
 package com.tfg.reservadeportivas.notification.dto;
 
 
-
+import java.time.LocalDateTime;
 
 public class NotificationResponseDto {
 
+    private Long id;
     private String type;
     private String message;
     private String context;
     private boolean read;
+    private LocalDateTime creationDate;
+    private Long bookingId;
 
-    public NotificationResponseDto(String type, String message, String context, boolean read) {
+    public NotificationResponseDto(Long id, String type, String message, String context, boolean read,
+                                   LocalDateTime creationDate, Long bookingId) {
+
+        this.id = id;
         this.type = type;
         this.message = message;
         this.context = context;
         this.read = read;
+        this.creationDate = creationDate;
+        this.bookingId = bookingId;
     }
 
-    public NotificationResponseDto() {
+    public Long getId() {
+        return id;
     }
 
     public String getType() {
         return type;
     }
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
     public String getMessage() {
         return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
     }
 
     public String getContext() {
         return context;
     }
 
-    public void setContext(String context) {
-        this.context = context;
-    }
-
     public boolean isRead() {
         return read;
     }
 
-    public void setRead(boolean read) {
-        this.read = read;
+    public LocalDateTime getCreationDate() {
+        return creationDate;
     }
 }

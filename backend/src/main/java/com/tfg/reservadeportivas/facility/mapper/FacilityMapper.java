@@ -33,7 +33,8 @@ public class FacilityMapper {
         this.timeSlotMapper = timeSlotMapper;
     }
 
-    public FacilitiesResponseDto facilityToFacilitesDto(SportFacility facility) {
+    public FacilitiesResponseDto facilityToFacilitesDto(SportFacility facility, Double averageAssessment,
+                                                        Long numAssessment) {
 
         List<SportFacilityPhotoResponseDto> photos =
                 facility.getSportFacilityPhotos()
@@ -44,9 +45,10 @@ public class FacilityMapper {
         return new FacilitiesResponseDto(
                 facility.getId(),
                 facility.getName(),
-                facility.getDescription(),
-                facility.getSportType().name(),
+                facility.getSportType().getDescription(),
                 facility.getAbility(),
+                averageAssessment,
+                numAssessment.intValue(),
                 facility.getPricePerHour(),
                 facility.getMinDuration(),
                 facility.getAddress().getCity(),
@@ -54,8 +56,11 @@ public class FacilityMapper {
         );
     }
 
-    public FacilityResponseDto facilityToFacilityDto(SportFacility facility, List<Assessment> assessments){
-
+    public FacilityResponseDto facilityToFacilityDto(
+            SportFacility facility,
+            List<Assessment> assessments,
+            Double averageAssessment,
+            Long numAssessment) {
         List<AssessmentResponseDto> assessmentResponseDtos = assessments
                 .stream()
                 .map(assessmentMapper::assessmentToDto)
@@ -72,16 +77,21 @@ public class FacilityMapper {
                 .toList();
 
         return new FacilityResponseDto(
+                facility.getId(),
                 facility.getName(),
                 facility.getDescription(),
                 facility.getSportType().name(),
+                averageAssessment,
+                numAssessment.intValue(),
                 facility.getAbility(),
                 facility.getPricePerHour(),
                 facility.getMinDuration(),
                 facility.getAddress().getCity(),
                 assessmentResponseDtos,
                 sportFacilityPhotoResponseDtos,
-                timeSlotResponseDtos);
+                timeSlotResponseDtos,
+                facility.getAddress().getLatitude(),
+                facility.getAddress().getLongitude());
     }
 
     public FacilitiesAdmindResponseDto facilitiesToAdminToDto(SportFacility facility){

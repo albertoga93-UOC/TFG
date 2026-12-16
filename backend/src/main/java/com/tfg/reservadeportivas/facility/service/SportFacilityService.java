@@ -115,8 +115,8 @@ public class SportFacilityService {
         List<SportFacilityPhoto> sportFacilityPhotos = new ArrayList<>();
 
         if(photos != null && !photos.isEmpty()) {
-            if (photos.size() > 7) {
-                throw new SportFacilityException("El número máximo de fotos son 7");
+            if (photos.size() > 5) {
+                throw new SportFacilityException("El número máximo de fotos son 5");
             }
 
             for (int i = 0; i < photos.size(); i++){
@@ -268,8 +268,8 @@ public class SportFacilityService {
 
         if (photos != null && !photos.isEmpty()) {
 
-            if (photos.size() > 7) {
-                throw new SportFacilityException("El número máximo de fotos son 7");
+            if (photos.size() > 5) {
+                throw new SportFacilityException("El número máximo de fotos son 5");
             }
 
             List<SportFacilityPhoto> currentPhotos =
