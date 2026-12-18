@@ -8,6 +8,8 @@ import MyBookings from "./pages/MyBookings.jsx";
 import MyNotification from "./pages/MyNotification.jsx"
 import MyFacilities from "./pages/MyFacilities.jsx";
 import CreateFacility from "./pages/CreateFacility.jsx";
+import EditFacility from "./pages/EditFacility.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
 
 function App() {
 
@@ -34,6 +36,9 @@ function App() {
 
             <Route path="/create-facility" element={<CreateFacility />} />
 
+            <Route path="/facilities/:id/edit" element={<EditFacility />} />
+
+            <Route path="/reset-password" element={<ResetPassword />} />
 
         </Routes>
 

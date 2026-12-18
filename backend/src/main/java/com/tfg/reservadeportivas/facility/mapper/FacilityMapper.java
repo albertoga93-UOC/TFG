@@ -1,5 +1,6 @@
 package com.tfg.reservadeportivas.facility.mapper;
 
+import com.tfg.reservadeportivas.address.mapper.AddressMapper;
 import com.tfg.reservadeportivas.admin.dto.FacilitiesAdmindResponseDto;
 import com.tfg.reservadeportivas.admin.dto.FacilityToAdminResponseDto;
 import com.tfg.reservadeportivas.assessment.dto.AssessmentResponseDto;
@@ -25,12 +26,14 @@ public class FacilityMapper {
     private final AssessmentMapper assessmentMapper;
     private final FacilityPhotoMapper facilityPhotoMapper;
     private final TimeSlotMapper timeSlotMapper;
+    private final AddressMapper addressMapper;
 
     public FacilityMapper(AssessmentMapper assessmentMapper, FacilityPhotoMapper facilityPhotoMapper,
-                          TimeSlotMapper timeSlotMapper) {
+                          TimeSlotMapper timeSlotMapper, AddressMapper addressMapper) {
         this.assessmentMapper = assessmentMapper;
         this.facilityPhotoMapper = facilityPhotoMapper;
         this.timeSlotMapper = timeSlotMapper;
+        this.addressMapper = addressMapper;
     }
 
     public FacilitiesResponseDto facilityToFacilitesDto(SportFacility facility, Double averageAssessment,
@@ -91,7 +94,8 @@ public class FacilityMapper {
                 sportFacilityPhotoResponseDtos,
                 timeSlotResponseDtos,
                 facility.getAddress().getLatitude(),
-                facility.getAddress().getLongitude());
+                facility.getAddress().getLongitude(),
+                addressMapper.addressToDto(facility.getAddress()));
     }
 
     public FacilitiesAdmindResponseDto facilitiesToAdminToDto(SportFacility facility){

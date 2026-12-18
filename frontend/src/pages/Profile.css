@@ -15,6 +15,11 @@
     flex: 1;
 }
 
+.profile-success {
+    color: #218838;
+    font-weight: 600;
+    margin-top: 15px;
+}
 .profile-heading {
     margin-bottom: 35px;
 }

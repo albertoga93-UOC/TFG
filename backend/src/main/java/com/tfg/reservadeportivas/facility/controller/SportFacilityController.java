@@ -1,5 +1,6 @@
 package com.tfg.reservadeportivas.facility.controller;
 
+import com.tfg.reservadeportivas.availability.dto.BlockTimeSlotResponseDto;
 import com.tfg.reservadeportivas.availability.dto.BlocktimeSlotRequestDto;
 import com.tfg.reservadeportivas.availability.entity.BlockTimeSlot;
 import com.tfg.reservadeportivas.facility.dto.SportfacilityRequestDto;
@@ -83,5 +84,12 @@ public class SportFacilityController {
     public ResponseEntity<Void> deleteFacility(@AuthenticationPrincipal User user, @PathVariable Long id){
         sportFacilityService.deleteFacility(user.getId(), id);
         return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PreAuthorize("hasAnyRole('BOTH')")
+    @GetMapping("/{id}/block-slots")
+    public ResponseEntity<List<BlockTimeSlotResponseDto>> getBlockSlots(@AuthenticationPrincipal User user, @PathVariable Long id) {
+        return ResponseEntity.ok(sportFacilityService.getBlockSlots(user.getId(), id)
+        );
     }
 }

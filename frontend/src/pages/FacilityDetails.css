@@ -9,6 +9,11 @@
     flex: 1;
 }
 
+.button {
+    display: flex;
+    gap: 20px;
+}
+
 .facility-detail-content {
     display: flex;
     flex-direction: column;

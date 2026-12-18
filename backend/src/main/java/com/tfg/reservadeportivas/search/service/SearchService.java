@@ -8,6 +8,7 @@ import com.tfg.reservadeportivas.assessment.repository.AssessmentRepository;
 import com.tfg.reservadeportivas.availability.dto.AvailabilityResponseDto;
 import com.tfg.reservadeportivas.availability.service.AvailabilityService;
 import com.tfg.reservadeportivas.enums.SportType;
+import com.tfg.reservadeportivas.enums.StateFacility;
 import com.tfg.reservadeportivas.exception.exception.SportFacilityException;
 import com.tfg.reservadeportivas.exception.exception.UserNotfoundException;
 import com.tfg.reservadeportivas.facility.dto.FacilitiesResponseDto;
@@ -16,6 +17,7 @@ import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import com.tfg.reservadeportivas.facility.mapper.FacilityMapper;
 import com.tfg.reservadeportivas.facility.repository.SportFacilityRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -68,17 +70,19 @@ public class SearchService {
                     city, sportType.name(), pageable);
         }
 
-
-        List<Long> facilityIds = facilities.getContent()
+        // Filtrar instalaciones activas
+        List<SportFacility> activeFacilities = facilities.getContent()
                 .stream()
-                .map(SportFacility::getId)
+                .filter(facility -> facility.getStateFacility() == StateFacility.ASSET)
                 .toList();
 
+        List<Long> facilityIds = activeFacilities.stream()
+                .map(SportFacility::getId)
+                .toList();
 
         List<AssessmentsProjection> stats = facilityIds.isEmpty()
                 ? List.of()
                 : assessmentRepository.findStatsByFacilityIds(facilityIds);
-
 
         Map<Long, AssessmentsProjection> statsMap = stats.stream()
                 .collect(Collectors.toMap(
@@ -86,27 +90,28 @@ public class SearchService {
                         stat -> stat
                 ));
 
+        List<FacilitiesResponseDto> content = activeFacilities.stream()
+                .map(facility -> {
 
-        Page<FacilitiesResponseDto> result = facilities.map(facility -> {
+                    AssessmentsProjection stat = statsMap.get(facility.getId());
 
-            AssessmentsProjection stat = statsMap.get(facility.getId());
+                    Double averageAssessment = stat != null
+                            ? stat.getAverageAssessment()
+                            : null;
 
-            Double averageAssessment = stat != null
-                    ? stat.getAverageAssessment()
-                    : null;
+                    Long numAssessment = stat != null
+                            ? stat.getNumAssessment()
+                            : 0L;
 
-            Long numAssessment = stat != null
-                    ? stat.getNumAssessment()
-                    : 0L;
+                    return facilityMapper.facilityToFacilitesDto(
+                            facility,
+                            averageAssessment,
+                            numAssessment
+                    );
+                })
+                .toList();
 
-            return facilityMapper.facilityToFacilitesDto(
-                    facility,
-                    averageAssessment,
-                    numAssessment
-            );
-        });
-
-        return result;
+        return new PageImpl<>(content, pageable, facilities.getTotalElements());
     }
 
     @Transactional(readOnly = true)

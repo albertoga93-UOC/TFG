@@ -3,7 +3,7 @@ import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
-import {getOwnerFacilities, getMyOwnerBooking, cancelOwnerBooking} from "../services/bookingService.js";
+import { getOwnerFacilities, getMyOwnerBooking, cancelOwnerBooking, deleteSportFacility } from "../services/bookingService.js";
 import { Link } from "react-router-dom";
 
 function MyFacilities() {
@@ -15,6 +15,7 @@ function MyFacilities() {
     const [showBookings, setShowBookings] = useState(false);
     const [selectedBooking, setSelectedBooking] = useState(null);
     const [cancelMessage, setCancelMessage] = useState("");
+    const [deletingFacility, setDeletingFacility] = useState(null);
 
     useEffect(() => {
         async function loadFacilities() {
@@ -71,6 +72,32 @@ function MyFacilities() {
 
         } catch (error) {
             setError(error.message);
+        }
+    }
+
+    async function handleDeleteFacility(facilityId) {
+        const confirmDelete = window.confirm(
+            "¿Estás seguro de que quieres eliminar esta instalación? Esta acción dará de baja la instalación."
+        );
+
+        if (!confirmDelete) {
+            return;
+        }
+
+        try {
+            setError("");
+            setDeletingFacility(facilityId);
+
+            await deleteSportFacility(facilityId, token);
+
+            setFacilities(previous =>
+                previous.filter(facility => facility.id !== facilityId)
+            );
+
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setDeletingFacility(null);
         }
     }
 
@@ -132,8 +159,22 @@ function MyFacilities() {
                                 </div>
 
                                 <div className="target-buttons">
-                                    <button className="target-button">
+                                    <Link
+                                        to={`/facilities/${facility.id}/edit`}
+                                        className="target-button"
+                                    >
                                         Editar instalación
+                                    </Link>
+
+                                    <button
+                                        className="target-button"
+                                        onClick={() => handleDeleteFacility(facility.id)}
+                                        disabled={deletingFacility === facility.id}
+                                    >
+                                        {deletingFacility === facility.id
+                                            ? "Eliminando..."
+                                            : "Eliminar instalación"
+                                        }
                                     </button>
                                 </div>
                             </div>

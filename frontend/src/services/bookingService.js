@@ -202,5 +202,116 @@ export const createSportFacility = async (facilityData, photos, token) => {
 };
 
 
+export const getFacilityById = async (facilityId) => {
+
+    const response = await fetch(`http://localhost:8080/search/${facilityId}`);
+
+    if (!response.ok) {
+        throw new Error("No se ha podido cargar la instalación");
+    }
+
+    return await response.json();
+};
 
 
+export const updateSportFacility = async (facilityId, facilityData, photos, token) => {
+
+    const formData = new FormData();
+
+    formData.append(
+        "data",
+        new Blob([JSON.stringify(facilityData)], {
+            type: "application/json"
+        })
+    );
+
+    photos.forEach(photo => {
+        formData.append("photo", photo);
+    });
+
+    const response = await fetch(`http://localhost:8080/facility/${facilityId}`, {
+        method: "PATCH",
+        headers: {
+            Authorization: `Bearer ${token}`
+        },
+        body: formData
+    });
+
+    if (!response.ok) {
+        throw new Error("No se ha podido actualizar la instalación");
+    }
+};
+
+
+export const getBlockSlots = async (facilityId, token) => {
+
+    const response = await fetch(`http://localhost:8080/facility/${facilityId}/block-slots`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("No se han podido cargar los bloqueos");
+    }
+
+    return await response.json();
+};
+
+
+export const createBlockSlot = async (facilityId, blockData, token) => {
+
+    const response = await fetch(`http://localhost:8080/facility/${facilityId}/block-slot`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(blockData)
+    });
+
+    if (!response.ok) {
+        throw new Error("No se ha podido crear el bloqueo temporal");
+    }
+};
+
+
+export const deleteBlockSlot = async (facilityId, blockId, token) => {
+
+    const response = await fetch(`http://localhost:8080/facility/${facilityId}/block-slots/${blockId}`, {
+        method: "DELETE",
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("No se ha podido eliminar el bloqueo temporal");
+    }
+};
+
+export const deleteSportFacility = async (facilityId, token) => {
+    const response = await fetch(`http://localhost:8080/facility/${facilityId}`, {
+        method: "DELETE",
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        const contentType = response.headers.get("content-type");
+        let errorMessage = "No se ha podido eliminar la instalación";
+
+        if (contentType?.includes("application/json")) {
+            const errorData = await response.json();
+            errorMessage = errorData.message || errorData.error || errorMessage;
+        } else {
+            const errorData = await response.text();
+            if (errorData) {
+                errorMessage = errorData;
+            }
+        }
+
+        throw new Error(errorMessage);
+    }
+};

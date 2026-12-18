@@ -10,23 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UpdateFacilitySportRequestDto {
-    @NotBlank(message = "El nombre de la instalación es obligatorio")
+
     private String name;
-
     private String description;
-
-    @NotNull(message = "El tipo de instalación es obligatorio")
     private SportType sportType;
-
-    @NotNull(message = "La capacidad de la instalación es obligatoria")
-    @Min(value = 1,message = "La capcacidad debe ser mayor de 0")
     private Integer ability;
-
-    @NotNull(message = "El precio de la instalación es obligatorio")
     private BigDecimal pricePerHour;
-
-    @Valid
-    @NotNull(message = "La dirección de la instalación es obligatoria")
     private AddressRequestDto address;
 
     public UpdateFacilitySportRequestDto(String name, String description, SportType sportType, Integer ability,

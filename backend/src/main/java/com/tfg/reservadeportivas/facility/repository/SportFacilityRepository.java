@@ -53,4 +53,5 @@ public interface SportFacilityRepository extends JpaRepository<SportFacility, Lo
 
     Page<SportFacility> findBySportType(SportType sportType, Pageable pageable);
 
+
 }

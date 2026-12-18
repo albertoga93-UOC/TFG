@@ -14,4 +14,6 @@ public interface BlockTimeSlotRepository extends JpaRepository <BlockTimeSlot, L
 
     Optional<BlockTimeSlot> findByIdAndSportFacilityId(Long blockId, Long facilityId);
 
+    List<BlockTimeSlot> findBySportFacility_Id(Long facilityId);
+
 }

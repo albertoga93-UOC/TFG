@@ -86,3 +86,48 @@ export const register = async (userData) => {
 
     return true;
 };
+
+export const forgotPassword = async (email) => {
+    const response = await fetch('http://localhost:8080/auth/forgot-password', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email })
+    })
+
+    if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.message || 'No se ha podido solicitar la recuperación de contraseña')
+    }
+}
+
+
+export const resetPassword = async (passwordData) => {
+
+    const response = await fetch('http://localhost:8080/auth/reset-password', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(passwordData)
+    })
+
+    if (!response.ok) {
+        const contentType = response.headers.get('content-type')
+        let errorMessage = 'No se ha podido cambiar la contraseña'
+
+        if (contentType?.includes('application/json')) {
+            const errorData = await response.json()
+            errorMessage = errorData.message || errorData.error || errorMessage
+        } else {
+            const errorData = await response.text()
+            if (errorData) errorMessage = errorData
+        }
+
+        throw new Error(errorMessage)
+    }
+
+    return await response.text()
+}
+

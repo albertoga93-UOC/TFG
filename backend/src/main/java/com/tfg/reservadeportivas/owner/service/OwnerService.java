@@ -4,6 +4,8 @@ import com.tfg.reservadeportivas.booking.entity.Booking;
 import com.tfg.reservadeportivas.booking.repository.BookingRepository;
 import com.tfg.reservadeportivas.enums.BookingState;
 import com.tfg.reservadeportivas.enums.CanceledBy;
+import com.tfg.reservadeportivas.enums.SportType;
+import com.tfg.reservadeportivas.enums.StateFacility;
 import com.tfg.reservadeportivas.exception.exception.BookingException;
 import com.tfg.reservadeportivas.exception.exception.OwnerException;
 import com.tfg.reservadeportivas.facility.entity.SportFacility;
@@ -45,6 +47,7 @@ public class OwnerService {
         Owner owner = ownerRepository.findById(onwerId).orElseThrow(() -> new OwnerException("Propietario no encontrado"));
 
         return owner.getSportFacilities().stream()
+                .filter(fc -> fc.getStateFacility().equals(StateFacility.ASSET))
                 .map(ownerMapper :: ownerFacilitiesToDto).toList();
     }
 

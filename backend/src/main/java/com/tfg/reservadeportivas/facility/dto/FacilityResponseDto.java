@@ -1,5 +1,6 @@
 package com.tfg.reservadeportivas.facility.dto;
 
+import com.tfg.reservadeportivas.address.dto.AddressResponseDto;
 import com.tfg.reservadeportivas.assessment.dto.AssessmentResponseDto;
 import com.tfg.reservadeportivas.assessment.entity.Assessment;
 import com.tfg.reservadeportivas.availability.dto.TimeSlotResponseDto;
@@ -44,12 +45,14 @@ public class FacilityResponseDto {
 
     private List<TimeSlotResponseDto> timeSlots;
 
+    private AddressResponseDto address;
+
 
 
     public FacilityResponseDto(Long id, String name, String description, String sportType, Double averageAssessment, int numAssesment, int ability,
                                BigDecimal pricePerHour, int minDuration, String city, List<AssessmentResponseDto> assessments,
                                List<SportFacilityPhotoResponseDto> sportFacilityPhotos, List<TimeSlotResponseDto> timeSlot,
-                               Double latitude, Double longitude) {
+                               Double latitude, Double longitude, AddressResponseDto address) {
         this.name = name;
         this.description = description;
         this.sportType = sportType;
@@ -65,9 +68,18 @@ public class FacilityResponseDto {
         this.numAssesment = numAssesment;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.address = address;
     }
 
     public FacilityResponseDto() {
+    }
+
+    public AddressResponseDto getAddress() {
+        return address;
+    }
+
+    public void setAddress(AddressResponseDto address) {
+        this.address = address;
     }
 
     public String getName() {

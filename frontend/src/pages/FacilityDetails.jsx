@@ -508,36 +508,39 @@ function FacilityDetails() {
 
                             )}
 
-                            {facility.numAssesment > 5 && (
+                            <div className="button">
+                                {facility.numAssesment > 5 && (
 
-                                <button className="go-booking-button"
-                                    onClick={toggleAllAssessments}
-                                    disabled={loadingAssessments}
-                                >
-                                    {loadingAssessments
-                                        ? 'Cargando...'
-                                        : showAllAssessments
-                                            ? 'Mostrar menos'
-                                            : 'Ver todas las valoraciones'
-                                    }
-                                </button>
+                                    <button className="go-booking-button"
+                                        onClick={toggleAllAssessments}
+                                        disabled={loadingAssessments}
+                                    >
+                                        {loadingAssessments
+                                            ? 'Cargando...'
+                                            : showAllAssessments
+                                                ? 'Mostrar menos'
+                                                : 'Ver todas las valoraciones'
+                                        }
+                                    </button>
 
-                            )}
+                                )}
 
 
-                            {showAllAssessments && hasMoreAssessments && (
+                                {showAllAssessments && hasMoreAssessments && (
 
-                                <button
-                                    onClick={loadMoreAssessments}
-                                    disabled={loadingAssessments}
-                                >
-                                    {loadingAssessments
-                                        ? 'Cargando...'
-                                        : 'Cargar más valoraciones'
-                                    }
-                                </button>
+                                    <button
+                                        className="go-booking-button"
+                                        onClick={loadMoreAssessments}
+                                        disabled={loadingAssessments}
+                                    >
+                                        {loadingAssessments
+                                            ? 'Cargando...'
+                                            : 'Cargar más valoraciones'
+                                        }
+                                    </button>
 
-                            )}
+                                )}
+                            </div>
 
                         </div>
 

@@ -4,20 +4,20 @@ import Footer from '../components/Footer'
 import { useAuth } from '../context/AuthContext'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { deleteProfile, updateProfile } from '../services/userService.js'
+import { deleteProfile, updateProfile,  updatePassword } from '../services/userService.js'
 
 function Profile() {
 
     const { user, token, loading, logout } = useAuth()
-
     const navigate = useNavigate()
-
     const [deleting, setDeleting] = useState(false)
     const [error, setError] = useState("")
-
     const [isEditing, setIsEditing] = useState(false)
     const [showOwnerForm, setShowOwnerForm] = useState(false)
     const [formData, setFormData] = useState({})
+    const [passwordData, setPasswordData] = useState({currentPassword: '', password: '', validPassword: ''})
+    const [changingPassword, setChangingPassword] = useState(false)
+    const [passwordSuccess, setPasswordSuccess] = useState('')
 
     const handleEdit = () => {
 
@@ -188,6 +188,44 @@ function Profile() {
 
         } catch (error) {
             setError(error.message)
+        }
+    }
+
+    const handlePasswordChange = (e) => {
+        const { name, value } = e.target
+
+        setPasswordData({
+            ...passwordData,
+            [name]: value
+        })
+    }
+
+    const handleChangePassword = async () => {
+        try {
+            setError('')
+            setPasswordSuccess('')
+
+            if (passwordData.password !== passwordData.validPassword) {
+                setError('Las nuevas contraseñas no coinciden')
+                return
+            }
+
+            setChangingPassword(true)
+
+            await updatePassword(passwordData, token)
+
+            setPasswordData({
+                currentPassword: '',
+                password: '',
+                validPassword: ''
+            })
+
+            setPasswordSuccess('La contraseña se ha actualizado correctamente')
+
+        } catch (error) {
+            setError(error.message)
+        } finally {
+            setChangingPassword(false)
         }
     }
 
@@ -600,6 +638,79 @@ function Profile() {
                     </section>
 
                 )}
+
+                <section className="profile-section">
+
+                    <h2>Cambiar contraseña</h2>
+
+                    <div className="profile-grid">
+
+                        <div className="profile-field">
+
+                            <span>Contraseña actual</span>
+
+                            <input
+                                type="password"
+                                name="currentPassword"
+                                placeholder="Introduce tu contraseña actual"
+                                value={passwordData.currentPassword}
+                                onChange={handlePasswordChange}
+                            />
+
+                        </div>
+
+                        <div className="profile-field">
+
+                            <span>Nueva contraseña</span>
+
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Introduce tu nueva contraseña"
+                                value={passwordData.password}
+                                onChange={handlePasswordChange}
+                            />
+
+                        </div>
+
+                        <div className="profile-field">
+
+                            <span>Repetir nueva contraseña</span>
+
+                            <input
+                                type="password"
+                                name="validPassword"
+                                placeholder="Repite tu nueva contraseña"
+                                value={passwordData.validPassword}
+                                onChange={handlePasswordChange}
+                            />
+
+                        </div>
+
+                    </div>
+
+                    {passwordSuccess && (
+                        <p className="profile-success">
+                            {passwordSuccess}
+                        </p>
+                    )}
+
+                    <div className="profile-actions">
+
+                        <button
+                            onClick={handleChangePassword}
+                            disabled={changingPassword}
+                        >
+                            {changingPassword ? 'Cambiando contraseña...' : 'Cambiar contraseña'}
+                        </button>
+
+                    </div>
+
+                    {error && (
+                        <p className="profile-error">{error}</p>
+                    )}
+
+                </section>
 
             </main>
 

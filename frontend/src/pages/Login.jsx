@@ -3,6 +3,7 @@ import './Login.css'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { forgotPassword } from '../services/authService.js'
 
 function Login() {
 
@@ -12,6 +13,8 @@ function Login() {
     const [error, setError] = useState('')
     const navigate = useNavigate()
     const location = useLocation()
+    const [resetPassword, setResetPassword] = useState(false)
+    const [success, setSuccess] = useState('')
 
     const handleSubmit = async (event) => {
         event.preventDefault()
@@ -27,73 +30,163 @@ function Login() {
         }
     }
 
+    const handleResetPassword = async (event) => {
+        event.preventDefault()
+
+        try {
+            setSuccess('')
+            setError('')
+            await forgotPassword(email)
+
+            setSuccess('Si el correo electrónico está registrado, recibirás un enlace para recuperar tu contraseña')
+
+
+        } catch (error) {
+            setError(error.message)
+        }
+    }
+
     return (
         <main className="login">
-            <form className="data-login" onSubmit={handleSubmit}>
 
-                <div className="login-brand">
-                    <span>ReservaMe</span>
-                </div>
+            {!resetPassword &&(
+                <form className="data-login" onSubmit={handleSubmit}>
 
-                <div className="login-heading">
-                    <h1>¡Bienvenido de nuevo!</h1>
-                    <p>Accede a tu cuenta para reservar instalaciones deportivas.</p>
-                    {error && (
-                        <div className="login-error">
-                            {error}
+                       <div className="login-brand">
+                           <span>ReservaMe</span>
+                       </div>
+
+                       <div className="login-heading">
+                           <h1>¡Bienvenido de nuevo!</h1>
+                           <p>Accede a tu cuenta para reservar instalaciones deportivas.</p>
+                           {error && (
+                               <div className="login-error">
+                                   {error}
+                               </div>
+                           )}
+                       </div>
+
+                       <div className="login-fields">
+
+                           <div className="login-field">
+                               <label htmlFor="email">Correo electrónico</label>
+                               <input
+                                   id="email"
+                                   type="email"
+                                   placeholder="ejemplo@correo.com"
+                                   value={email}
+                                   onChange={(e) => {
+                                       setEmail(e.target.value);
+                                       setError('');
+
+                                   }}
+                                   required
+                               />
+                           </div>
+
+                       <div className="login-field">
+                           <label htmlFor="password">Contraseña</label>
+                           <input
+                               id="password"
+                               type="password"
+                               placeholder="Introduce tu contraseña"
+                               value={password}
+                               onChange={(e) => {
+                                   setPassword(e.target.value);
+                                   setError('');
+                               }}
+                               required
+                           />
+                       </div>
+
+                    </div>
+
+                   <div className="login-forgot">
+                       <button
+                           type="button"
+                           className="forgot-password-button"
+                           onClick={() => setResetPassword(true)}
+                       >
+                           ¿Has olvidado tu contraseña?
+                       </button>
+                    </div>
+
+                    <button className="login-button" type="submit">
+                        Iniciar sesión
+                    </button>
+
+                    <div className="login-register">
+                        ¿Todavía no tienes cuenta?
+                        <Link to="/register"> Regístrate</Link>
+                    </div>
+
+                </form>
+                )}
+
+            {resetPassword &&(
+                <form className="data-login" onSubmit={handleResetPassword}>
+
+                    <div className="login-brand">
+                        <span>ReservaMe</span>
+                    </div>
+
+                    <div className="login-heading">
+                        <p>Introduce el correo electronico con el que te registraste, te enviaremos un enlace de recuperación.</p>
+                        {error && (
+                            <div className="login-error">
+                                {error}
+                            </div>
+                        )}
+
+                        {success && (
+                            <div className="login-success">
+                                {success}
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="login-fields">
+
+                        <div className="login-field">
+                            <label htmlFor="email">Correo electrónico</label>
+                            <input
+                                id="email"
+                                type="email"
+                                placeholder="ejemplo@correo.com"
+                                value={email}
+                                onChange={(e) => {
+                                    setEmail(e.target.value);
+                                    setError('');
+
+                                }}
+                                required
+                            />
                         </div>
-                    )}
-                </div>
 
-                <div className="login-fields">
-
-                    <div className="login-field">
-                        <label htmlFor="email">Correo electrónico</label>
-                        <input
-                            id="email"
-                            type="email"
-                            placeholder="ejemplo@correo.com"
-                            value={email}
-                            onChange={(e) => {
-                                setEmail(e.target.value);
-                                setError('');
-
-                            }}
-                            required
-                        />
                     </div>
 
-                    <div className="login-field">
-                        <label htmlFor="password">Contraseña</label>
-                        <input
-                            id="password"
-                            type="password"
-                            placeholder="Introduce tu contraseña"
-                            value={password}
-                            onChange={(e) => {
-                                setPassword(e.target.value);
-                                setError('');
-                            }}
-                            required
-                        />
+                    <div className="login-forgot">
+                        <button
+                            type="button"
+                            className="forgot-password-button"
+                            onClick={() => setResetPassword(false)}
+                        >
+                            Volver al inicio de sesión
+                        </button>
                     </div>
 
-                </div>
+                    <button className="login-button" type="submit">
+                        Recuperar contraseña
+                    </button>
 
-                <div className="login-forgot">
-                    <Link to="/forgot-password">¿Has olvidado tu contraseña?</Link>
-                </div>
+                    <div className="login-register">
+                        ¿Todavía no tienes cuenta?
+                        <Link to="/register"> Regístrate</Link>
+                    </div>
 
-                <button className="login-button" type="submit">
-                    Iniciar sesión
-                </button>
+                </form>
 
-                <div className="login-register">
-                    ¿Todavía no tienes cuenta?
-                    <Link to="/register"> Regístrate</Link>
-                </div>
-
-            </form>
+            )}
         </main>
     )
 }

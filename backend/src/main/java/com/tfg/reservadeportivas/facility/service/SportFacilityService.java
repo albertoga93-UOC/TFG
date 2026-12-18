@@ -2,10 +2,12 @@ package com.tfg.reservadeportivas.facility.service;
 
 import com.tfg.reservadeportivas.address.dto.AddressRequestDto;
 import com.tfg.reservadeportivas.address.entity.Address;
+import com.tfg.reservadeportivas.availability.dto.BlockTimeSlotResponseDto;
 import com.tfg.reservadeportivas.availability.dto.BlocktimeSlotRequestDto;
 import com.tfg.reservadeportivas.availability.dto.TimeSlotRequestDto;
 import com.tfg.reservadeportivas.availability.entity.BlockTimeSlot;
 import com.tfg.reservadeportivas.availability.entity.TimeSlot;
+import com.tfg.reservadeportivas.availability.mapper.BlockTimeSlotMapper;
 import com.tfg.reservadeportivas.availability.repository.BlockTimeSlotRepository;
 import com.tfg.reservadeportivas.booking.entity.Booking;
 import com.tfg.reservadeportivas.booking.repository.BookingRepository;
@@ -49,16 +51,19 @@ public class SportFacilityService {
     private final BookingRepository bookingRepository;
     private final BlockTimeSlotRepository blockTimeSlotRepository;
     private final CloudinaryService cloudinaryService;
+    private final BlockTimeSlotMapper blockTimeSlotMapper;
 
     public SportFacilityService(UserRepository userRepository, GeocodingService geocodingService,
                                 SportFacilityRepository sportFacilityRepository, BookingRepository bookingRepository,
-                                BlockTimeSlotRepository blockTimeSlotRepository, CloudinaryService cloudinaryService) {
+                                BlockTimeSlotRepository blockTimeSlotRepository, CloudinaryService cloudinaryService,
+                                BlockTimeSlotMapper blockTimeSlotMapper) {
         this.userRepository = userRepository;
         this.geocodingService = geocodingService;
         this.sportFacilityRepository = sportFacilityRepository;
         this.bookingRepository = bookingRepository;
         this.blockTimeSlotRepository = blockTimeSlotRepository;
         this.cloudinaryService = cloudinaryService;
+        this.blockTimeSlotMapper = blockTimeSlotMapper;
     }
 
 
@@ -577,5 +582,29 @@ public class SportFacilityService {
     }
 
 
+    @Transactional(readOnly = true)
+    public List<BlockTimeSlotResponseDto> getBlockSlots(Long userId, Long facilityId) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotfoundException("Usuario no encontrado"));
+
+        Owner owner = user.getOwner();
+
+        SportFacility sportFacility = sportFacilityRepository.findById(facilityId)
+                .orElseThrow(() -> new SportFacilityException("Instalación no encontrada"));
+
+        if (owner == null) {
+            throw new OwnerException("El usuario no tiene un perfil de propietario");
+        }
+
+        if (!owner.getId().equals(sportFacility.getOwner().getId())) {
+            throw new OwnerException("No tienes permiso para consultar esta instalación deportiva");
+        }
+
+        return blockTimeSlotRepository.findBySportFacility_Id(facilityId)
+                .stream()
+                .map(blockTimeSlotMapper::blockTimeSlotToDto)
+                .toList();
+    }
 
 }
