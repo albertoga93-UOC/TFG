@@ -45,10 +45,9 @@ services:
     restart: unless-stopped
 
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    image: ghcr.io/albertoga93-uoc/sportspot-backend:latest
     container_name: tfg-backend
+    pull_policy: always
     env_file:
       - .env
     environment:
@@ -68,10 +67,9 @@ services:
     restart: unless-stopped
 
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    image: ghcr.io/albertoga93-uoc/sportspot-frontend:latest
     container_name: tfg-frontend
+    pull_policy: always
     ports:
       - "5173:80"
     depends_on:

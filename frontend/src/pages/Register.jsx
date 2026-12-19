@@ -55,7 +55,6 @@ function Register() {
         { label: 'Polígono', value: 'POLIGONO' }
     ];
 
-
     const handleSubmit = async (e) => {
 
         e.preventDefault();
@@ -66,6 +65,14 @@ function Register() {
         if (password !== validPassword) {
             setFieldErrors({
                 validPassword: 'Las contraseñas no coinciden'
+            });
+            return;
+        }
+
+        // El nombre de empresa solamente es obligatorio para COMPANY.
+        if (selectOwner && ownerType === 'COMPANY' && !businessName.trim()) {
+            setFieldErrors({
+                businessName: 'El nombre de empresa es obligatorio'
             });
             return;
         }
@@ -87,6 +94,9 @@ function Register() {
             },
 
             owner: selectOwner ? {
+                businessName: ownerType === 'COMPANY'
+                    ? businessName.trim()
+                    : null,
                 nameIban,
                 iban,
                 nifOrCif,
@@ -106,11 +116,9 @@ function Register() {
 
         } catch (error) {
 
-
             setError(error.fieldErrors ? '' : error.message);
 
             setFieldErrors(error.fieldErrors || {});
-
 
         } finally {
 
@@ -118,7 +126,6 @@ function Register() {
 
         }
     };
-
 
     return (
         <div className="register-page">
@@ -145,6 +152,7 @@ function Register() {
                                 onClick={() => {
                                     setSelecClient(true);
                                     setSelecOwner(false);
+                                    setFieldErrors({});
                                 }}
                             >
                                 <User className="icons" />
@@ -162,6 +170,7 @@ function Register() {
                                 onClick={() => {
                                     setSelecClient(false);
                                     setSelecOwner(true);
+                                    setFieldErrors({});
                                 }}
                             >
                                 <Building className="icons" />
@@ -213,7 +222,6 @@ function Register() {
                                 {fieldErrors.lastName && (
                                     <p className="field-error">{fieldErrors.lastName}</p>
                                 )}
-
                             </div>
 
                             <div className="input-field">
@@ -371,7 +379,9 @@ function Register() {
                             <div className="input-all-data">
 
                                 <div className="input-field">
-                                    <label htmlFor="businessName">Nombre de empresa</label>
+                                    <label htmlFor="businessName">
+                                        Nombre de empresa {ownerType === 'COMPANY' && '*'}
+                                    </label>
                                     <input
                                         id="businessName"
                                         type="text"
@@ -379,6 +389,11 @@ function Register() {
                                         value={businessName}
                                         onChange={(e) => setBusinessName(e.target.value)}
                                     />
+                                    {fieldErrors.businessName && (
+                                        <p className="field-error">
+                                            {fieldErrors.businessName}
+                                        </p>
+                                    )}
                                 </div>
 
                                 <div className="input-field">
@@ -457,7 +472,13 @@ function Register() {
                                     <select
                                         id="ownerType"
                                         value={ownerType}
-                                        onChange={(e) => setOwnerType(e.target.value)}
+                                        onChange={(e) => {
+                                            setOwnerType(e.target.value);
+                                            setFieldErrors(prev => ({
+                                                ...prev,
+                                                businessName: ''
+                                            }));
+                                        }}
                                     >
                                         <option value="">Selecciona un tipo de propietario</option>
 
