@@ -60,9 +60,6 @@ public class BookingEventConsumer {
                 NotificationContext.OWNER,
                 event.ownerId()
         );
-
-        System.out.println("Notificaciones creadas para la reserva: "
-                + event.bookingId());
     }
 
     @KafkaListener(
@@ -70,10 +67,6 @@ public class BookingEventConsumer {
             groupId = "sportspot-group")
     @Transactional
     public void consumeBookingcanceled(BookingCanceledEvent event){
-        System.out.println(">>> HA LLEGADO UN EVENTO DE CANCELACIÓN <<<");
-        System.out.println("Cancelado por: " + event.canceledBy());
-        System.out.println("ID cliente: " + event.customerId());
-        System.out.println("ID propietario: " + event.ownerId());
         if (event.canceledBy() == CanceledBy.OWNER) {
 
             User customer = userRepository.findById(event.customerId())
@@ -86,8 +79,6 @@ public class BookingEventConsumer {
             if (event.message() != null && !event.message().isBlank()) {
                 message += " Motivo: " + event.message();
             }
-
-            System.out.println(">>> CREANDO NOTIFICACIÓN PARA EL CLIENTE <<<");
 
             notificationService.createNotification(
                     customer,
@@ -109,8 +100,6 @@ public class BookingEventConsumer {
             if (event.message() != null && !event.message().isBlank()) {
                 message += " Motivo: " + event.message();
             }
-            System.out.println(">>> CREANDO NOTIFICACIÓN PARA EL PROPIETARIO <<<");
-
 
             notificationService.createNotification(
                     owner,
@@ -121,7 +110,5 @@ public class BookingEventConsumer {
             );
         }
 
-        System.out.println("Notificación de cancelación creada para la reserva: "
-                + event.bookingId());
     }
 }
