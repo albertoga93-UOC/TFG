@@ -4,6 +4,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer.jsx'
 import './Home.css'
 import FacilityCard from "../components/FacilityCard.jsx";
+import API_URL from "../services/api.js";
 
 function Home() {
 
@@ -40,7 +41,7 @@ function Home() {
                 page: featuredPage
             })
 
-            const url = `http://localhost:8080/search?${params.toString()}`
+            const url = `${API_URL}/search?${params.toString()}`
 
             try {
                 const response = await fetch(url)
@@ -78,7 +79,7 @@ function Home() {
             page: page
         })
 
-        const url = `http://localhost:8080/search?${params.toString()}`
+        const url = `${API_URL}/search?${params.toString()}`
 
         setLoading(true)
 

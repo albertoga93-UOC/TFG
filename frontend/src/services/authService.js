@@ -1,5 +1,7 @@
-const AUTH_URL = 'http://localhost:8080/auth'
-const USERS_URL = 'http://localhost:8080/users'
+import API_URL from './api'
+
+const AUTH_URL = `${API_URL}/auth`
+const USERS_URL = `${API_URL}/users`
 
 
 export const login = async (email, password) => {
@@ -88,7 +90,7 @@ export const register = async (userData) => {
 };
 
 export const forgotPassword = async (email) => {
-    const response = await fetch('http://localhost:8080/auth/forgot-password', {
+    const response = await fetch(`${AUTH_URL}/forgot-password`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -105,7 +107,7 @@ export const forgotPassword = async (email) => {
 
 export const resetPassword = async (passwordData) => {
 
-    const response = await fetch('http://localhost:8080/auth/reset-password', {
+    const response = await fetch(`${AUTH_URL}/reset-password`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

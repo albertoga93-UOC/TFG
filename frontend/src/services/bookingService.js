@@ -1,7 +1,9 @@
+import API_URL from './api'
+
 export const createBooking = async (facilityId, bookingRequest, token) => {
 
     const response = await fetch(
-        `http://localhost:8080/booking/${facilityId}`,
+        `${API_URL}/booking/${facilityId}`,
         {
             method: 'POST',
             headers: {
@@ -25,7 +27,7 @@ export const getMyBookings = async (token) =>{
 
 
     const response = await fetch(
-        `http://localhost:8080/users/booking`,
+        `${API_URL}/users/booking`,
         {
             method: 'GET',
             headers: {
@@ -48,7 +50,7 @@ export const getMyBookings = async (token) =>{
 export const cancelBooking = async (bookingId, message, token) => {
 
     const response = await fetch(
-        `http://localhost:8080/users/${bookingId}/cancel`,
+        `${API_URL}/users/${bookingId}/cancel`,
         {
             method: 'PATCH',
             headers: {
@@ -69,7 +71,7 @@ export const cancelBooking = async (bookingId, message, token) => {
 
 export const getBookingsToAssess = async (token) => {
     const response = await fetch(
-        'http://localhost:8080/users/booking/to-assess',
+        `${API_URL}/users/booking/to-assess`,
         {
             method: 'GET',
             headers: {
@@ -88,7 +90,7 @@ export const getBookingsToAssess = async (token) => {
 
 export const assessBooking = async (bookingId, assessment, token) => {
     const response = await fetch(
-        `http://localhost:8080/users/${bookingId}/assess`,
+        `${API_URL}/users/${bookingId}/assess`,
         {
             method: 'POST',
             headers: {
@@ -106,7 +108,7 @@ export const assessBooking = async (bookingId, assessment, token) => {
 
 export const getOwnerFacilities = async (token) => {
     const response = await fetch(
-        'http://localhost:8080/owner',
+        `${API_URL}/owner`,
         {
             method: 'GET',
             headers: {
@@ -124,7 +126,7 @@ export const getOwnerFacilities = async (token) => {
 
 export const getMyOwnerBooking = async (token) => {
     const response = await fetch(
-        'http://localhost:8080/owner/booking',
+        `${API_URL}/owner/booking`,
         {
             method: 'GET',
             headers : {
@@ -142,7 +144,7 @@ export const getMyOwnerBooking = async (token) => {
 
 export const cancelOwnerBooking = async (bookingId, message, token) => {
     const response = await fetch(
-        `http://localhost:8080/owner/${bookingId}`,
+        `${API_URL}/owner/${bookingId}`,
         {
             method: 'PATCH',
             headers: {
@@ -176,7 +178,7 @@ export const createSportFacility = async (facilityData, photos, token) => {
         formData.append("photo", photo);
     });
 
-    const response = await fetch("http://localhost:8080/facility", {
+    const response = await fetch(`${API_URL}/facility`, {
         method: "POST",
         headers: {
             Authorization: `Bearer ${token}`
@@ -204,7 +206,7 @@ export const createSportFacility = async (facilityData, photos, token) => {
 
 export const getFacilityById = async (facilityId) => {
 
-    const response = await fetch(`http://localhost:8080/search/${facilityId}`);
+    const response = await fetch(`${API_URL}/search/${facilityId}`);
 
     if (!response.ok) {
         throw new Error("No se ha podido cargar la instalación");
@@ -229,7 +231,7 @@ export const updateSportFacility = async (facilityId, facilityData, photos, toke
         formData.append("photo", photo);
     });
 
-    const response = await fetch(`http://localhost:8080/facility/${facilityId}`, {
+    const response = await fetch(`${API_URL}/facility/${facilityId}`, {
         method: "PATCH",
         headers: {
             Authorization: `Bearer ${token}`
@@ -245,7 +247,7 @@ export const updateSportFacility = async (facilityId, facilityData, photos, toke
 
 export const getBlockSlots = async (facilityId, token) => {
 
-    const response = await fetch(`http://localhost:8080/facility/${facilityId}/block-slots`, {
+    const response = await fetch(`${API_URL}/facility/${facilityId}/block-slots`, {
         headers: {
             Authorization: `Bearer ${token}`
         }
@@ -261,7 +263,7 @@ export const getBlockSlots = async (facilityId, token) => {
 
 export const createBlockSlot = async (facilityId, blockData, token) => {
 
-    const response = await fetch(`http://localhost:8080/facility/${facilityId}/block-slot`, {
+    const response = await fetch(`${API_URL}/facility/${facilityId}/block-slot`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -278,7 +280,7 @@ export const createBlockSlot = async (facilityId, blockData, token) => {
 
 export const deleteBlockSlot = async (facilityId, blockId, token) => {
 
-    const response = await fetch(`http://localhost:8080/facility/${facilityId}/block-slots/${blockId}`, {
+    const response = await fetch(`${API_URL}/facility/${facilityId}/block-slots/${blockId}`, {
         method: "DELETE",
         headers: {
             Authorization: `Bearer ${token}`
@@ -291,7 +293,7 @@ export const deleteBlockSlot = async (facilityId, blockId, token) => {
 };
 
 export const deleteSportFacility = async (facilityId, token) => {
-    const response = await fetch(`http://localhost:8080/facility/${facilityId}`, {
+    const response = await fetch(`${API_URL}/facility/${facilityId}`, {
         method: "DELETE",
         headers: {
             Authorization: `Bearer ${token}`

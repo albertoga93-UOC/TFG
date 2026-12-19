@@ -1,6 +1,9 @@
+import API_URL from "./api.js";
+
+
 export const getNotification = async (token) => {
     const response = await fetch(
-        'http://localhost:8080/users/notification',
+        `${API_URL}/users/notification`,
         {
             method: 'GET',
             headers: {
@@ -20,7 +23,7 @@ export const getNotification = async (token) => {
 export const readNotification = async (id, token) => {
 
     const response = await fetch(
-        `http://localhost:8080/users/${id}`,
+        `${API_URL}/users/${id}`,
         {
             method: 'PATCH',
             headers: {

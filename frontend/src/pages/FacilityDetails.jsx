@@ -11,6 +11,7 @@ import Availability from '../components/Availability.jsx'
 import { createBooking } from '../services/bookingService'
 import { useAuth } from '../context/AuthContext'
 import Payment from '../components/Payment'
+import API_URL from "../services/api.js";
 
 
 function FacilityDetails() {
@@ -80,7 +81,7 @@ function FacilityDetails() {
 
             try {
 
-                const response = await fetch(`http://localhost:8080/search/${id}`)
+                const response = await fetch(`${API_URL}/search/${id}`)
 
                 if (!response.ok) {
                     throw new Error('Error al cargar la instalación')
@@ -109,7 +110,7 @@ function FacilityDetails() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/search/${id}/assessments?page=0&size=10`
+                `${API_URL}/search/${id}/assessments?page=0&size=10`
             )
 
             if (!response.ok) {
@@ -138,7 +139,7 @@ function FacilityDetails() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/search/${id}/assessments?page=${assessmentPage}&size=10`
+                `${API_URL}/search/${id}/assessments?page=${assessmentPage}&size=10`
             )
 
             if (!response.ok) {

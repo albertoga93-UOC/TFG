@@ -1,7 +1,8 @@
+import API_URL from "./api.js";
 
 export const payBooking = async (id, paymentRequest, token) => {
 
-    const response = await fetch(`http://localhost:8080/pay/${id}`,
+    const response = await fetch(`${API_URL}/pay/${id}`,
         {
             method: 'POST',
             headers: {

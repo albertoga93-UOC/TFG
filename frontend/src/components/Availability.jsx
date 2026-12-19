@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { DayPicker } from '@daypicker/react'
 import '@daypicker/react/style.css'
 import './Availability.css'
+import API_URL from "../services/api.js";
 
 function Availability({ facilityId, onContinue }) {
 
@@ -30,7 +31,7 @@ function Availability({ facilityId, onContinue }) {
                 setLoading(true)
 
                 const response = await fetch(
-                    `http://localhost:8080/search/${facilityId}/availability?date=${formattedDate}`
+                    `${API_URL}/search/${facilityId}/availability?date=${formattedDate}`
                 )
 
                 if (!response.ok) {

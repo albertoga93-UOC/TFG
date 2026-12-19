@@ -1,5 +1,7 @@
+import API_URL from "./api.js";
+
 export const deleteProfile = async (token) => {
-    const response = await fetch("http://localhost:8080/users/delete", {
+    const response = await fetch(`${API_URL}/users/delete`, {
         method: "PATCH",
         headers: {
             Authorization: `Bearer ${token}`
@@ -15,7 +17,7 @@ export const deleteProfile = async (token) => {
 
 
 export const updateProfile = async (profileData, token) => {
-    const response = await fetch("http://localhost:8080/users/me", {
+    const response = await fetch(`${API_URL}/users/me`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
@@ -31,7 +33,7 @@ export const updateProfile = async (profileData, token) => {
 };
 
 export const updatePassword = async (passwordData, token) => {
-    const response = await fetch('http://localhost:8080/users/me/password', {
+    const response = await fetch(`${API_URL}/users/me/password`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',

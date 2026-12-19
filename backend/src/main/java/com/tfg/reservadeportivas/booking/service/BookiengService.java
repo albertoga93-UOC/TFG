@@ -16,9 +16,7 @@ import com.tfg.reservadeportivas.facility.entity.SportFacility;
 import com.tfg.reservadeportivas.facility.repository.SportFacilityRepository;
 import com.tfg.reservadeportivas.user.entity.User;
 import com.tfg.reservadeportivas.user.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
