@@ -233,7 +233,7 @@ CREATE TABLE public.pay (
     amount numeric(10,2) NOT NULL,
     creation_date timestamp(6) without time zone NOT NULL,
     pay_date timestamp(6) without time zone,
-    refunded_date timestamp(6) without time zone NOT NULL,
+    refunded_date timestamp(6) without time zone,
     state character varying(255) NOT NULL,
     booking_id bigint NOT NULL,
     CONSTRAINT pay_state_check CHECK (((state)::text = ANY ((ARRAY['PENDING'::character varying, 'COMPLETED'::character varying, 'FAILED'::character varying, 'REFUNDED'::character varying])::text[])))

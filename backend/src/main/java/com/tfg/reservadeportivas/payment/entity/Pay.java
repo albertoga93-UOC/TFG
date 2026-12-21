@@ -30,7 +30,7 @@ public class Pay {
     @Column(name = "creation_date", nullable = false)
     private LocalDateTime creationDate;
 
-    @Column(name = "refunded_date", nullable = false)
+    @Column(name = "refunded_date")
     private LocalDateTime refundedDate;
 
     @OneToOne(optional = false, fetch = FetchType.LAZY)

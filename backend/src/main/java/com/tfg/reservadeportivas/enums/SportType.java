@@ -11,7 +11,7 @@ public enum SportType {
     BADMINTON("Batminton"),
     SQUASH("Squash"),
     CLIMBING("Escalada"),
-    SWIMINGPOOL("Natacioó");
+    SWIMINGPOOL("Natación");
 
     private String description;
 
